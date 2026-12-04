@@ -10,3 +10,19 @@ export async function createOrder(req, res, next) {
     next(e);
   }
 }
+
+export async function listOrders(req, res, next) {
+  try {
+    ok(res, await orderService.listOrders(req.query ?? {}));
+  } catch (e) {
+    next(e);
+  }
+}
+
+export async function getOrder(req, res, next) {
+  try {
+    ok(res, await orderService.getOrder(req.params.orderNo));
+  } catch (e) {
+    next(e);
+  }
+}
