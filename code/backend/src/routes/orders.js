@@ -7,6 +7,6 @@ const router = Router();
 router.post("/", ctrl.createOrder); // 3.1 创建订单（issue #4）
 // GET  /orders          → issue #5
 // GET  /orders/:orderNo → issue #5
-// POST /orders/:orderNo/tracking → issue #6
+router.post("/:orderNo/tracking", ctrl.appendTracking); // 3.4 追加轨迹（issue #6）
 
 export default router;
