@@ -44,8 +44,8 @@
   --r-lg: 20px; --r-md: 14px; --r-sm: 9px; --r-btn: 10px;
   --ease: cubic-bezier(.22, 1, .36, 1);       /* expressive settle */
   --ease-ui: cubic-bezier(.2, .8, .2, 1);
-  --m-in: 180ms; --m-out: 140ms; --m-press: 90ms;
-  --spring: cubic-bezier(.34, 1.56, .64, 1);  /* damping overshoot on arrival */
+  --m-in: 220ms; --m-out: 180ms; --m-press: 130ms; --m-release: 480ms;
+  --spring: cubic-bezier(.34, 1.42, .58, 1);  /* soft damped settle — magnetic release */
 
   --nav-h: 68px;
 }
@@ -97,9 +97,10 @@ h1, h2, h3, h4 { margin: 0; font-weight: 620; letter-spacing: -0.02em; line-heig
   border: 1px solid transparent; border-radius: var(--r-btn);
   font-size: 15px; font-weight: 570; letter-spacing: -0.01em;
   cursor: pointer; white-space: nowrap;
-  transition: transform var(--m-in) var(--ease),
+  /* Rest → hover: soft lift. Release uses the spring so the button settles back with damping. */
+  transition: transform var(--m-release) var(--spring),
               background var(--m-out) var(--ease-ui),
-              box-shadow var(--m-out) var(--ease-ui),
+              box-shadow var(--m-release) var(--spring),
               border-color var(--m-out) var(--ease-ui);
   will-change: transform;
 }
@@ -107,12 +108,18 @@ h1, h2, h3, h4 { margin: 0; font-weight: 620; letter-spacing: -0.02em; line-heig
   background: var(--action); color: #fff;
   box-shadow: 0 1px 2px rgba(47, 93, 138, 0.25), inset 0 1px 0 rgba(255,255,255,.12);
 }
-.btn--primary:hover { background: var(--action-hi); transform: translateY(-1px); box-shadow: 0 6px 18px rgba(47, 93, 138, 0.28); }
+.btn--primary:hover { background: var(--action-hi); transform: translateY(-2px) scale(1.015); box-shadow: 0 8px 22px rgba(47, 93, 138, 0.26), 0 2px 6px rgba(47,93,138,.14); }
 .btn--secondary { background: var(--surface); color: var(--ink); border-color: var(--line-strong); }
-.btn--secondary:hover { background: var(--surface-2); border-color: var(--ink-soft); transform: translateY(-1px); box-shadow: var(--shadow-sm); }
+.btn--secondary:hover { background: var(--surface-2); border-color: var(--ink-soft); transform: translateY(-2px) scale(1.012); box-shadow: 0 8px 20px rgba(22,32,43,.09); }
 .btn--ghost { background: transparent; color: var(--action); border-color: transparent; padding-inline: 12px; }
-.btn--ghost:hover { background: var(--action-soft); transform: translateY(-1px); }
-.btn:active { transform: translateY(1px) scale(0.985); transition-duration: var(--m-press); }
+.btn--ghost:hover { background: var(--action-soft); transform: translateY(-1px) scale(1.01); }
+/* Press quick + firm, release slow + damped — the "magnetic snap" */
+.btn:active {
+  transform: translateY(1px) scale(0.965);
+  transition: transform var(--m-press) cubic-bezier(.4, 0, .8, .4),
+              box-shadow var(--m-press) ease-out;
+  box-shadow: 0 0 0 rgba(47,93,138,0), inset 0 1px 3px rgba(22,32,43,.12);
+}
 .btn:disabled { opacity: .45; cursor: not-allowed; transform: none; box-shadow: none; }
 .btn--sm { --btn-h: 36px; font-size: 13px; padding-inline: 14px; }
 
