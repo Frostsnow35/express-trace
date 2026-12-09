@@ -75,7 +75,7 @@ test("组合筛选：AND 条件、created_at 倒序、分页，摘要仅留最�
       current_node: "武汉中转场",
       order_no: { $regex: "^ET20261117" },
       created_at: {
-        $gte: new Date("2026-11-01"),
+        $gte: new Date("2026-11-01T00:00:00.000"),
         $lte: new Date("2026-11-30T23:59:59.999")
       }
     });
@@ -119,15 +119,62 @@ test("status 非法枚举 → 40001", async () => {
   });
 });
 
-test("非法时间参数 → 40001", async () => {
+test("非法时间参数 → 40001（含被 Date 静默顺延的非法日历日期）", async () => {
   await withOrderMethods({
     find: () => fakeQuery([]),
     countDocuments: async () => 0
   }, async () => {
+    for (const bad of ["not-a-date", "2026-02-31", "2026-13-01", "2026-00-10"]) {
+      await assert.rejects(
+        () => listOrders({ start: bad }),
+        (e) => e instanceof ApiError && e.code === ERROR_CODES.PARAM_INVALID,
+        `${bad} 应被拒绝`
+      );
+    }
     await assert.rejects(
-      () => listOrders({ start: "not-a-date" }),
+      () => listOrders({ end: "2026-02-31" }),
       (e) => e instanceof ApiError && e.code === ERROR_CODES.PARAM_INVALID
     );
+  });
+});
+
+test("纯日期同日查询为本地时间完整闭区间，不再有 UTC 偏移缺口", async () => {
+  const chain = {};
+  await withOrderMethods({
+    find: () => fakeQuery([], chain),
+    countDocuments: async () => 0
+  }, async (calls) => {
+    await listOrders({ start: "2026-11-01", end: "2026-11-01" });
+    const { $gte, $lte } = calls.find[0][0].created_at;
+    assert.equal($gte.getHours(), 0);
+    assert.equal($gte.getMinutes(), 0);
+    assert.equal($lte.getHours(), 23);
+    assert.equal($lte.getMinutes(), 59);
+    assert.equal($lte.getSeconds(), 59);
+    assert.equal($lte.getMilliseconds(), 999);
+    assert.equal($lte - $gte, 86399999);
+  });
+});
+
+test("可选筛选参数 trim，纯空格不生成无效正则", async () => {
+  const chain = {};
+  await withOrderMethods({
+    find: () => fakeQuery([], chain),
+    countDocuments: async () => 0
+  }, async (calls) => {
+    await listOrders({ node: "  武汉中转场  ", bag_no: " BG1 ", order_no: "  ET2026  " });
+    assert.deepEqual(calls.find[0][0], {
+      current_node: "武汉中转场",
+      bag_no: "BG1",
+      order_no: { $regex: "^ET2026" }
+    });
+  });
+  await withOrderMethods({
+    find: () => fakeQuery([], chain),
+    countDocuments: async () => 0
+  }, async (calls) => {
+    await listOrders({ node: "   ", bag_no: "  ", order_no: "   " });
+    assert.deepEqual(calls.find[0][0], {});
   });
 });
 

@@ -71,11 +71,14 @@ export async function listOrders(query = {}) {
     }
     filter.current_status = query.status;
   }
-  if (query.node != null && query.node !== "") filter.current_node = query.node;
-  if (query.bag_no != null && query.bag_no !== "") filter.bag_no = query.bag_no;
-  if (query.order_no != null && query.order_no !== "") {
+  const node = normalized(query.node);
+  const bagNo = normalized(query.bag_no);
+  const orderNo = normalized(query.order_no);
+  if (node != null && node !== "") filter.current_node = node;
+  if (bagNo != null && bagNo !== "") filter.bag_no = bagNo;
+  if (orderNo != null && orderNo !== "") {
     // 单号前缀模糊；^ 锚定前缀使 idx_order_no 可用于范围扫描
-    filter.order_no = { $regex: `^${escapeRegExp(query.order_no)}` };
+    filter.order_no = { $regex: `^${escapeRegExp(orderNo)}` };
   }
 
   const start = parseDate(query.start, "start");
@@ -113,13 +116,26 @@ function escapeRegExp(value) {
   return String(value).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
-// start/end 接受 ISO 日期时间或 yyyy-MM-dd；仅 yyyy-MM-dd 时 end 取当天 23:59:59.999 保证闭区间
+function normalized(value) {
+  return typeof value === "string" ? value.trim() : value;
+}
+
+// start/end 接受 ISO 日期时间或 yyyy-MM-dd。纯日期按本地时间桥接为当天 00:00:00.000 /
+// 23:59:59.999，避免 `new Date("yyyy-MM-dd")` 走 UTC 零点而 end 走本地时间造成的 8 小时缺口；
+// 同时用本地 getter 反查年月日，拦住 2026-02-31 这类被 Date 静默顺延的非法日历日期。
 function parseDate(value, name) {
-  if (value == null || value === "") return null;
-  const s = String(value);
-  const dateOnly = /^\d{4}-\d{2}-\d{2}$/.test(s);
-  const d = new Date(dateOnly && name === "end" ? `${s}T23:59:59.999` : s);
-  if (Number.isNaN(d.getTime())) {
+  if (value == null || (typeof value === "string" && value.trim() === "")) return null;
+  const s = String(value).trim();
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s);
+  const d = new Date(match
+    ? `${s}T${name === "end" ? "23:59:59.999" : "00:00:00.000"}`
+    : s);
+  const overflowed =
+    match &&
+    (d.getFullYear() !== Number(match[1]) ||
+      d.getMonth() + 1 !== Number(match[2]) ||
+      d.getDate() !== Number(match[3]));
+  if (Number.isNaN(d.getTime()) || overflowed) {
     throw new ApiError(ERROR_CODES.PARAM_INVALID, `${name} 日期不合法`);
   }
   return d;
