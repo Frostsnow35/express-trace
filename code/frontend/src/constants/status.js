@@ -8,6 +8,16 @@ export const ORDER_STATUS = [
   { value: "DELIVERED", label: "已签收", color: "#1a7f37" }
 ];
 
+// 订单状态机（BR-01，document/02 §4.1）：仅允许前进或 IN_TRANSIT 同级重复；DELIVERED 终态
+// 与后端 services/trackingService.js NEXT_STATUS 保持一致；前端追加表单据此预过滤非法流转。
+export const ORDER_TRANSITIONS = {
+  CREATED: ["PICKED_UP"],
+  PICKED_UP: ["IN_TRANSIT"],
+  IN_TRANSIT: ["IN_TRANSIT", "OUT_FOR_DELIVERY"],
+  OUT_FOR_DELIVERY: ["DELIVERED"],
+  DELIVERED: []
+};
+
 export const BAG_STATUS = [
   { value: "OPEN", label: "装件中", color: "#0969da" },
   { value: "SEALED", label: "已封袋", color: "#1a7f37" },
