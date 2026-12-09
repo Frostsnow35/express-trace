@@ -99,14 +99,24 @@
   </div>
 
   <div v-else-if="loading" class="wrap"><div class="card card--pad muted">正在加载订单…</div></div>
-  <div v-else class="wrap"><div class="card card--pad"><div class="empty"><div class="empty__title">订单不存在</div><RouterLink to="/orders" class="btn btn--secondary">返回列表</RouterLink></div></div></div>
+  <div v-else class="wrap"><div class="card card--pad">
+    <div class="empty">
+      <div class="empty__icon">!</div>
+      <div class="empty__title">{{ loadErrorCode === 40401 ? '订单不存在' : '订单加载失败' }}</div>
+      <div class="empty__text">{{ loadError || '请稍后重试' }}</div>
+      <div class="empty__actions">
+        <button class="btn btn--primary" @click="load">重新加载</button>
+        <RouterLink to="/orders" class="btn btn--secondary">返回列表</RouterLink>
+      </div>
+    </div>
+  </div></div>
 </template>
 
 <script setup>
 import { ref, reactive, computed, onMounted } from "vue";
 import { useRoute, RouterLink } from "vue-router";
 import { ordersApi } from "../api/orders.js";
-import { ORDER_STATUS, statusMeta } from "../constants/status.js";
+import { ORDER_STATUS, ORDER_TRANSITIONS, statusMeta } from "../constants/status.js";
 import StatusBadge from "../components/StatusBadge.vue";
 import TrackTimeline from "../components/TrackTimeline.vue";
 
@@ -116,33 +126,31 @@ const order = ref(null);
 const loading = ref(true);
 const error = ref("");
 const success = ref("");
+const loadError = ref("");
+const loadErrorCode = ref(null);
 const form = reactive({ time: "", node: "", action: "", status: "" });
 
-const NEXT = {
-  CREATED: ["PICKED_UP"],
-  PICKED_UP: ["IN_TRANSIT"],
-  IN_TRANSIT: ["IN_TRANSIT", "OUT_FOR_DELIVERY"],
-  OUT_FOR_DELIVERY: ["DELIVERED"],
-  DELIVERED: []
-};
 const allowedStatuses = computed(() =>
-  ORDER_STATUS.filter((s) => (NEXT[order.value?.current_status] ?? []).includes(s.value))
+  ORDER_STATUS.filter((s) => (ORDER_TRANSITIONS[order.value?.current_status] ?? []).includes(s.value))
 );
 const currentMeta = computed(() => statusMeta(ORDER_STATUS, order.value?.current_status));
-const minTime = computed(() => {
-  const t = order.value?.tracking?.slice(-1)[0]?.time;
-  return t ? new Date(t).toISOString().slice(0, 16) : undefined;
-});
 
 const fmt = (d) => d ? new Date(d).toLocaleString("zh-CN", { hour12: false }) : "—";
+// datetime-local expects local wall-clock time; toISOString() would shift by the UTC offset.
 const toLocal = (d) => {
   const date = new Date(d);
   const off = date.getTimezoneOffset();
   return new Date(date.getTime() - off * 60000).toISOString().slice(0, 16);
 };
+const minTime = computed(() => {
+  const t = order.value?.tracking?.slice(-1)[0]?.time;
+  return t ? toLocal(t) : undefined;
+});
 
 async function load() {
   loading.value = true;
+  error.value = ""; success.value = "";
+  loadError.value = ""; loadErrorCode.value = null;
   try {
     order.value = await ordersApi.get(orderNo);
     // Pre-fill a sensible time just after the last track point
@@ -150,7 +158,11 @@ async function load() {
     form.time = toLocal(last ? new Date(new Date(last).getTime() + 60000) : Date.now());
     form.node = order.value.current_node || "";
   } catch (e) {
-    error.value = e.message || "订单加载失败";
+    loadErrorCode.value = e.code ?? null;
+    loadError.value = e.code === 40401
+      ? (e.message || "未找到该订单，请检查单号")
+      : `订单加载失败${e.message ? `：${e.message}` : ""}`;
+    order.value = null;
   } finally {
     loading.value = false;
   }
@@ -211,6 +223,7 @@ onMounted(load);
 .delivered-card { text-align: center; padding: var(--s-8) var(--s-6); }
 .delivered-card__icon { width: 56px; height: 56px; margin: 0 auto var(--s-5); border-radius: 18px; background: var(--success); color: #fff; display: grid; place-items: center; font-size: 26px; }
 .delivered-card p { margin-top: 8px; font-size: var(--t-small); }
+.empty__actions { display: flex; gap: var(--s-3); margin-top: var(--s-5); }
 
 @media (max-width: 900px) {
   .hero-card__top { flex-direction: column; }

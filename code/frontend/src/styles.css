@@ -79,6 +79,39 @@ h1, h2, h3, h4 { margin: 0; font-weight: 620; letter-spacing: -0.02em; line-heig
 .row { display: flex; align-items: center; }
 .grow { flex: 1; }
 
+/* Compatibility layer: legacy views (BagList/BagDetail) render their root directly
+   under .page-shell without .wrap, and relied on the old global width/card/control
+   styles. Keep them aligned with the new design system without touching those files. */
+.page-shell > :not(.wrap) { width: min(1200px, calc(100% - 64px)); margin-inline: auto; }
+@media (max-width: 640px) {
+  .page-shell > :not(.wrap) { width: calc(100% - 32px); }
+  .page-shell > :not(.wrap) > .card { padding: 12px; margin-bottom: 12px; }
+}
+
+:where(button) {
+  cursor: pointer;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: var(--r-sm);
+  padding: 6px 14px;
+  font-size: 13px;
+  transition: background 140ms var(--ease-ui), border-color 140ms var(--ease-ui), transform 140ms var(--ease);
+}
+:where(button:hover) { background: var(--surface-2); border-color: var(--muted); transform: translateY(-1px); }
+:where(button.primary) { background: var(--action); border-color: var(--action); color: #fff; }
+:where(button.primary:hover) { background: var(--action-hi); border-color: var(--action-hi); }
+:where(button:disabled) { opacity: .45; cursor: not-allowed; transform: none; }
+:where(input, select, textarea) {
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-sm);
+  padding: 6px 10px;
+  font-size: 13px;
+  background: var(--surface);
+  color: inherit;
+}
+:where(input:focus, select:focus, textarea:focus) { outline: 2px solid var(--action); outline-offset: -1px; }
+
 /* ---- Typography helpers ---- */
 .eyebrow {
   font-size: var(--t-label); font-weight: 600; letter-spacing: 0.14em;
@@ -153,6 +186,9 @@ h1, h2, h3, h4 { margin: 0; font-weight: 620; letter-spacing: -0.02em; line-heig
   transition: transform 240ms var(--ease), box-shadow 240ms var(--ease-ui), border-color 240ms;
 }
 .card--pad { padding: var(--s-6); }
+/* Legacy default padding/margin only for root-level cards (BagList/BagDetail),
+   whose views rely on the old global .card rule. Scoped/design-system pages are unaffected. */
+.page-shell > :not(.wrap) > .card { padding: 16px; margin-bottom: 16px; }
 .card--lift:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); border-color: var(--line-strong); }
 .card__head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--s-4); margin-bottom: var(--s-5); }
 .card__title { font-size: var(--t-h3); font-weight: 620; }
