@@ -1,0 +1,60 @@
+# issue #5 explain("executionStats") 证据
+# 环境: mongod 7.0.14 本地临时实例，5000 条 orders，索引按 data/init/02-create-indexes.js（_id:-1 已补）
+# 生成脚本: data/benchmark/order-query-explain.js（同款查询形状）
+
+{
+  "case": "T7 状态+时间范围+网点组合筛选",
+  "stages": [
+    "FETCH",
+    "IXSCAN"
+  ],
+  "indexNames": [
+    "idx_status_created"
+  ],
+  "totalKeysExamined": 1000,
+  "totalDocsExamined": 1000,
+  "nReturned": 333,
+  "verdict": "PASS: IXSCAN only"
+}
+{
+  "case": "纯时间排序（默认列表）",
+  "stages": [
+    "FETCH",
+    "IXSCAN"
+  ],
+  "indexNames": [
+    "idx_created"
+  ],
+  "totalKeysExamined": 5000,
+  "totalDocsExamined": 5000,
+  "nReturned": 5000,
+  "verdict": "PASS: IXSCAN only"
+}
+{
+  "case": "单号前缀模糊",
+  "stages": [
+    "FETCH",
+    "IXSCAN"
+  ],
+  "indexNames": [
+    "idx_created"
+  ],
+  "totalKeysExamined": 5000,
+  "totalDocsExamined": 5000,
+  "nReturned": 5000,
+  "verdict": "PASS: IXSCAN only"
+}
+{
+  "case": "T6 单号详情",
+  "stages": [
+    "FETCH",
+    "IXSCAN"
+  ],
+  "indexNames": [
+    "idx_order_no"
+  ],
+  "totalKeysExamined": 1,
+  "totalDocsExamined": 1,
+  "nReturned": 1,
+  "verdict": "PASS: IXSCAN only"
+}
