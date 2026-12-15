@@ -1,0 +1,41 @@
+{
+  "time": "2026-12-15T02:01:03.299Z",
+  "formal_express_trace": {
+    "collections": [
+      "bags",
+      "counters",
+      "orders"
+    ],
+    "orders": 8,
+    "bags": 2,
+    "counters": 0
+  },
+  "test_express_trace_ui_test": {
+    "collections": [
+      "bags",
+      "counters",
+      "orders"
+    ],
+    "orders": 9,
+    "bags": 5,
+    "counters": 2
+  },
+  "test_express_trace_ui_test_zero": {
+    "collections": [
+      "bags",
+      "counters",
+      "orders"
+    ],
+    "orders": 0,
+    "bags": 0,
+    "counters": 0
+  },
+  "databases": [
+    "admin",
+    "config",
+    "express_trace",
+    "express_trace_ui_test",
+    "express_trace_ui_test_zero",
+    "local"
+  ]
+}

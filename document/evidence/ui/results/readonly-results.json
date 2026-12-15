@@ -1,0 +1,189 @@
+{
+  "at": "2026-12-15T01:30:55.807Z",
+  "base": "http://localhost:5173",
+  "ordersBefore": 8,
+  "ordersAfter": 8,
+  "writeOccurred": false,
+  "results": [
+    {
+      "id": "T8-1",
+      "status": "pass",
+      "detail": "卡片元素 .stat=6（期望 1 总量 + 5 状态 = 6）",
+      "screenshot": "t08-dashboard.png"
+    },
+    {
+      "id": "T8-2",
+      "status": "pass",
+      "detail": "页面数字包含 API 的 5 个状态计数：已创建=1, 已揽收=4, 中转运输=1, 派送中=1, 已签收=1",
+      "screenshot": "t08-dashboard.png"
+    },
+    {
+      "id": "T8-3",
+      "status": "pass",
+      "detail": "总量显示 8",
+      "screenshot": "t08-dashboard.png"
+    },
+    {
+      "id": "T8-4",
+      "status": "pass",
+      "detail": "5 个中文 label 均在页面：已创建, 已揽收, 中转运输, 派送中, 已签收",
+      "screenshot": "t08-dashboard.png"
+    },
+    {
+      "id": "T8-5",
+      "status": "not_verified",
+      "detail": "当前数据 5 种状态计数均 >0，无法只读验证“0 值状态显示”（需清空/删除数据，超出本轮授权）",
+      "screenshot": "t08-dashboard.png"
+    },
+    {
+      "id": "T7-1",
+      "status": "pass",
+      "detail": "?status=IN_TRANSIT → 共 1 条结果；行数=1；命中订单=1/1",
+      "screenshot": "t07-status.png"
+    },
+    {
+      "id": "T7-3",
+      "status": "pass",
+      "detail": "?node=%E6%88%90%E9%83%BD%E6%AD%A6%E4%BE%AF%E8%90%A5%E4%B8%9A%E7%82%B9 → 共 2 条结果；行数=2；命中订单=2/2",
+      "screenshot": "t07-node.png"
+    },
+    {
+      "id": "T7-2",
+      "status": "pass",
+      "detail": "?start=2026-11-15&end=2026-11-16 → 共 4 条结果；行数=4；命中订单=4/4",
+      "screenshot": "t07-time.png"
+    },
+    {
+      "id": "T7-prefix",
+      "status": "pass",
+      "detail": "?order_no=ET20261117 → 共 6 条结果；行数=6；命中订单=6/6",
+      "screenshot": "t07-prefix.png"
+    },
+    {
+      "id": "T7-4",
+      "status": "pass",
+      "detail": "pageSize=2&page=2：当前行数=2，结果数文本=共 8 条结果",
+      "screenshot": "t07-page2.png"
+    },
+    {
+      "id": "T7-5",
+      "status": "pass",
+      "detail": "刷新后 select=IN_TRANSIT，结果=共 1 条结果，URL=http://localhost:5173/orders?status=IN_TRANSIT",
+      "screenshot": "t07-reload.png"
+    },
+    {
+      "id": "T7-6",
+      "status": "pass",
+      "detail": "无结果筛选 → 页面显示 0 条结果（空态）",
+      "screenshot": "t07-empty.png"
+    },
+    {
+      "id": "T6-1",
+      "status": "pass",
+      "detail": "时间线条目数=2（期望 2）",
+      "screenshot": "t06-detail.png"
+    },
+    {
+      "id": "T6-2",
+      "status": "pass",
+      "detail": "时间线顺序：第 1 条=揽收，第 2 条=到达中转场（升序）",
+      "screenshot": "t06-detail.png"
+    },
+    {
+      "id": "T6-3",
+      "status": "pass",
+      "detail": "轨迹条目含时间/网点/说明（页面可见）",
+      "screenshot": "t06-detail.png"
+    },
+    {
+      "id": "T6-4",
+      "status": "pass",
+      "detail": "刷新后时间线内容一致",
+      "screenshot": "t06-detail.png"
+    },
+    {
+      "id": "T6-5",
+      "status": "pass",
+      "detail": "不存在单号 → 页面显示「订单不存在」空态",
+      "screenshot": "t06-5-notfound.png"
+    },
+    {
+      "id": "T4-a-1",
+      "status": "pass",
+      "detail": "已签收订单页面无追加表单",
+      "screenshot": "t04a-delivered.png"
+    },
+    {
+      "id": "T4-a-2",
+      "status": "pass",
+      "detail": "显示「该订单已签收 / 轨迹已封存」提示卡",
+      "screenshot": "t04a-delivered.png"
+    },
+    {
+      "id": "T9-1",
+      "status": "pass",
+      "detail": "查单成功，结果单号=ET20261117000003",
+      "screenshot": "t09-track.png"
+    },
+    {
+      "id": "T9-2",
+      "status": "pass",
+      "detail": "时间线条目=2（期望 2）",
+      "screenshot": "t09-track.png"
+    },
+    {
+      "id": "T9-3",
+      "status": "pass",
+      "detail": "状态徽标文本=中转运输",
+      "screenshot": "t09-track.png"
+    },
+    {
+      "id": "T9-2b",
+      "status": "pass",
+      "detail": "CREATED 订单（0 轨迹）→ 显示「暂无轨迹记录」",
+      "screenshot": "t09-2b-empty-timeline.png"
+    },
+    {
+      "id": "T9-4",
+      "status": "pass",
+      "detail": "不存在单号提示=⚠ 未找到该订单，请检查单号",
+      "screenshot": "t09-4-notfound.png"
+    },
+    {
+      "id": "T9-5",
+      "status": "pass",
+      "detail": "页面正文未出现手机号/收寄件人姓名（页面侧；接口白名单由接口层验证）",
+      "screenshot": "t09-track.png"
+    },
+    {
+      "id": "T1-1",
+      "status": "pass",
+      "detail": "空表单提交 → 字段级必填提示 8 条",
+      "screenshot": "t01-1-required.png"
+    },
+    {
+      "id": "T2-1",
+      "status": "pass",
+      "detail": "缺收件人电话 → 红字提示：请填写收件人电话",
+      "screenshot": "t02-missing-phone.png"
+    },
+    {
+      "id": "T2-2",
+      "status": "pass",
+      "detail": "红字出现在收件人电话字段下方（字段级错误）",
+      "screenshot": "t02-missing-phone.png"
+    },
+    {
+      "id": "T2-3",
+      "status": "pass",
+      "detail": "已填内容保留：[\"测试寄件人\",\"测试收件人\"]",
+      "screenshot": "t02-missing-phone.png"
+    },
+    {
+      "id": "T2-4",
+      "status": "pass",
+      "detail": "订单总数未变化（8 → 8），未产生写入",
+      "screenshot": "t02-missing-phone.png"
+    }
+  ]
+}
