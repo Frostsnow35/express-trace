@@ -1,0 +1,160 @@
+{
+  "id": "e4",
+  "name": "袋按袋号等值查询（T12/T17 扫描定位）",
+  "db": "express_trace_explain",
+  "collection": "bags",
+  "filter": {
+    "bag_no": "BG202611170001"
+  },
+  "sort": null,
+  "explain": {
+    "explainVersion": "1",
+    "queryPlanner": {
+      "namespace": "express_trace_explain.bags",
+      "indexFilterSet": false,
+      "parsedQuery": {
+        "bag_no": {
+          "$eq": "BG202611170001"
+        }
+      },
+      "queryHash": "311A7249",
+      "planCacheKey": "C538BB5B",
+      "optimizationTimeMillis": 0,
+      "maxIndexedOrSolutionsReached": false,
+      "maxIndexedAndSolutionsReached": false,
+      "maxScansToExplodeReached": false,
+      "winningPlan": {
+        "stage": "FETCH",
+        "inputStage": {
+          "stage": "IXSCAN",
+          "keyPattern": {
+            "bag_no": 1
+          },
+          "indexName": "idx_bag_no",
+          "isMultiKey": false,
+          "multiKeyPaths": {
+            "bag_no": []
+          },
+          "isUnique": true,
+          "isSparse": false,
+          "isPartial": false,
+          "indexVersion": 2,
+          "direction": "forward",
+          "indexBounds": {
+            "bag_no": [
+              "[\"BG202611170001\", \"BG202611170001\"]"
+            ]
+          }
+        }
+      },
+      "rejectedPlans": []
+    },
+    "executionStats": {
+      "executionSuccess": true,
+      "nReturned": 1,
+      "executionTimeMillis": 4,
+      "totalKeysExamined": 1,
+      "totalDocsExamined": 1,
+      "executionStages": {
+        "stage": "FETCH",
+        "nReturned": 1,
+        "executionTimeMillisEstimate": 1,
+        "works": 2,
+        "advanced": 1,
+        "needTime": 0,
+        "needYield": 0,
+        "saveState": 0,
+        "restoreState": 0,
+        "isEOF": 1,
+        "docsExamined": 1,
+        "alreadyHasObj": 0,
+        "inputStage": {
+          "stage": "IXSCAN",
+          "nReturned": 1,
+          "executionTimeMillisEstimate": 1,
+          "works": 2,
+          "advanced": 1,
+          "needTime": 0,
+          "needYield": 0,
+          "saveState": 0,
+          "restoreState": 0,
+          "isEOF": 1,
+          "keyPattern": {
+            "bag_no": 1
+          },
+          "indexName": "idx_bag_no",
+          "isMultiKey": false,
+          "multiKeyPaths": {
+            "bag_no": []
+          },
+          "isUnique": true,
+          "isSparse": false,
+          "isPartial": false,
+          "indexVersion": 2,
+          "direction": "forward",
+          "indexBounds": {
+            "bag_no": [
+              "[\"BG202611170001\", \"BG202611170001\"]"
+            ]
+          },
+          "keysExamined": 1,
+          "seeks": 1,
+          "dupsTested": 0,
+          "dupsDropped": 0
+        }
+      }
+    },
+    "command": {
+      "find": "bags",
+      "filter": {
+        "bag_no": "BG202611170001"
+      },
+      "$db": "express_trace_explain"
+    },
+    "serverInfo": {
+      "host": "DESKTOP-P1GD87T",
+      "port": 27017,
+      "version": "7.0.50",
+      "gitVersion": "1d048c2294aeba3b4fb21b8d1de1ed1735750a77"
+    },
+    "serverParameters": {
+      "internalQueryFacetBufferSizeBytes": 104857600,
+      "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+      "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+      "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+      "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+      "internalQueryProhibitBlockingMergeOnMongoS": 0,
+      "internalQueryMaxAddToSetBytes": 104857600,
+      "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+      "internalQueryFrameworkControl": "forceClassicEngine"
+    },
+    "ok": 1
+  },
+  "summary": {
+    "stages": [
+      "FETCH",
+      "IXSCAN"
+    ],
+    "indexNames": [
+      "idx_bag_no"
+    ],
+    "nReturned": 1,
+    "totalKeysExamined": 1,
+    "totalDocsExamined": 1,
+    "executionTimeMillis": 4,
+    "hasCollscan": false,
+    "hasSort": false
+  },
+  "correctness": {
+    "returnedByQuery": 1,
+    "passed": true,
+    "sample": [
+      {
+        "order_no": null,
+        "bag_no": "BG202611170001",
+        "dest_node": "深圳南山分拨",
+        "current_status": null
+      }
+    ]
+  }
+}

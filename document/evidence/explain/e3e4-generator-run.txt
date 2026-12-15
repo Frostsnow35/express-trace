@@ -1,0 +1,6 @@
+[gen] 目标库: express_trace_explain （仅该库会被 drop）
+[gen] 已 drop 目标库，开始生成 ...
+[gen] 写入完成: orders=5000 bags=200
+[gen] 索引创建完成
+[gen] 校验结果: {"db":"express_trace_explain","orders":5000,"bags":200,"withBag":200,"nullBag":4800,"bagRefs":200,"mismatch":0,"statusMap":{"PICKED_UP":1000,"OUT_FOR_DELIVERY":1000,"IN_TRANSIT":1000,"DELIVERED":1000,"CREATED":1000},"tracking":{"_id":null,"min":1,"max":5,"total":15000},"createdAt":{"min":"2026-11-01T00:00:00.000Z","max":"2026-11-17T00:00:00.000Z"},"ordersIndexes":[{"name":"_id_","key":{"_id":1},"unique":false},{"name":"idx_order_no","key":{"order_no":1},"unique":true},{"name":"idx_status_created","key":{"current_status":1,"created_at":-1,"_id":-1},"unique":false},{"name":"idx_node","key":{"current_node":1},"unique":false},{"name":"idx_created","key":{"created_at":-1,"_id":-1},"unique":false},{"name":"idx_order_bag","key":{"bag_no":1},"unique":false}],"bagsIndexes":[{"name":"_id_","key":{"_id":1},"unique":false},{"name":"idx_bag_no","key":{"bag_no":1},"unique":true}],"verdict":"PASS"}
+[gen] ALL ASSERTIONS PASSED

@@ -1,0 +1,1 @@
+db.orders.find({"bag_no":"BG202611170001"}).explain("executionStats")
