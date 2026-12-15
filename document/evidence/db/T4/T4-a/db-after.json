@@ -1,0 +1,42 @@
+{
+ "at": "2026-12-10T16:14:52.796Z",
+ "counts": {
+  "orders": 10,
+  "bags": 2
+ },
+ "orders": {
+  "ET20261115000005": {
+   "order_no": "ET20261115000005",
+   "bag_no": null,
+   "current_node": "杭州西湖营业点",
+   "current_status": "DELIVERED",
+   "tracking": [
+    {
+     "time": "2026-11-15T03:00:00.000Z",
+     "node": "南京鼓楼营业点",
+     "action": "已揽收，快递员韩六取件",
+     "status": "PICKED_UP"
+    },
+    {
+     "time": "2026-11-15T14:00:00.000Z",
+     "node": "南京中转场",
+     "action": "快件离开南京中转场，发往杭州",
+     "status": "IN_TRANSIT"
+    },
+    {
+     "time": "2026-11-16T04:00:00.000Z",
+     "node": "杭州西湖营业点",
+     "action": "快件到达派送网点，安排派送",
+     "status": "OUT_FOR_DELIVERY"
+    },
+    {
+     "time": "2026-11-16T08:45:00.000Z",
+     "node": "杭州西湖营业点",
+     "action": "快件已签收，签收人：本人",
+     "status": "DELIVERED"
+    }
+   ],
+   "updated_at": "2026-11-16T08:45:00.000Z"
+  }
+ }
+}

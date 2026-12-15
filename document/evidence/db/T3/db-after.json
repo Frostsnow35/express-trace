@@ -1,0 +1,24 @@
+{
+ "at": "2026-12-10T16:14:48.733Z",
+ "counts": {
+  "orders": 10,
+  "bags": 2
+ },
+ "orders": {
+  "ET20261211000001": {
+   "order_no": "ET20261211000001",
+   "current_status": "PICKED_UP",
+   "current_node": "深圳南山营业点",
+   "bag_no": null,
+   "tracking": [
+    {
+     "time": "2026-12-11T02:00:00.000Z",
+     "node": "深圳南山营业点",
+     "action": "已揽收（D1-2 T3）",
+     "status": "PICKED_UP"
+    }
+   ],
+   "updated_at": "2026-12-11T02:00:00.000Z"
+  }
+ }
+}

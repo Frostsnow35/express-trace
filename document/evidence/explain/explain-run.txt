@@ -1,0 +1,4 @@
+[e1] stages=["EXPRESS_IXSCAN"] index=["idx_order_no"] nReturned=1 keys=1 docs=1 ms=0 correct=true
+[e2] stages=["FETCH","IXSCAN"] index=["idx_status_created"] nReturned=1000 keys=1000 docs=1000 ms=2 correct=true
+[e5] stages=["FETCH","IXSCAN"] index=["idx_created"] nReturned=5000 keys=5000 docs=5000 ms=6 correct=true
+exit=0

@@ -1,0 +1,1 @@
+db.orders.find({"order_no":"ET20261117000001"}).explain("executionStats")

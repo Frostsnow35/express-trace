@@ -1,0 +1,112 @@
+{
+ "counts": {
+  "orders": 5000,
+  "bags": 200
+ },
+ "bagRefs": {
+  "withBag": 200,
+  "nullBag": 4800
+ },
+ "status": {
+  "CREATED": 1000,
+  "PICKED_UP": 1000,
+  "IN_TRANSIT": 1000,
+  "OUT_FOR_DELIVERY": 1000,
+  "DELIVERED": 1000
+ },
+ "tracking": {
+  "_id": null,
+  "min": 1,
+  "max": 5,
+  "sum": 15000
+ },
+ "createdAt": {
+  "min": "2026-11-01T00:00:00.000Z",
+  "max": "2026-11-17T00:00:00.000Z"
+ },
+ "bagsRefTotal": 200,
+ "indexesOrders": [
+  {
+   "name": "_id_",
+   "key": {
+    "_id": 1
+   },
+   "unique": false
+  },
+  {
+   "name": "idx_order_no",
+   "key": {
+    "order_no": 1
+   },
+   "unique": true
+  },
+  {
+   "name": "idx_status_created",
+   "key": {
+    "current_status": 1,
+    "created_at": -1,
+    "_id": -1
+   },
+   "unique": false
+  },
+  {
+   "name": "idx_node",
+   "key": {
+    "current_node": 1
+   },
+   "unique": false
+  },
+  {
+   "name": "idx_created",
+   "key": {
+    "created_at": -1,
+    "_id": -1
+   },
+   "unique": false
+  },
+  {
+   "name": "idx_order_bag",
+   "key": {
+    "bag_no": 1
+   },
+   "unique": false
+  }
+ ],
+ "indexesBags": [
+  {
+   "name": "_id_",
+   "key": {
+    "_id": 1
+   },
+   "unique": false
+  },
+  {
+   "name": "idx_bag_no",
+   "key": {
+    "bag_no": 1
+   },
+   "unique": true
+  }
+ ],
+ "ordersSample": {
+  "order_no": "ET20261117000001",
+  "current_status": "CREATED",
+  "bag_no": "BG202611170001",
+  "tracking": [
+   {
+    "time": "2026-11-01T01:00:00.000Z",
+    "node": "深圳南山分拨",
+    "action": "基准轨迹-0",
+    "status": "CREATED"
+   }
+  ]
+ },
+ "bagSample": {
+  "bag_no": "BG202611170001",
+  "dest_node": "深圳南山分拨",
+  "status": "OPEN",
+  "order_nos": [
+   "ET20261117000001"
+  ]
+ }
+}

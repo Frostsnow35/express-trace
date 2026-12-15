@@ -1,0 +1,105 @@
+{
+    "checked_at":  "2026-12-11 11:57:58",
+    "baseline":  {
+                     "bags":  2,
+                     "collected_at":  "2026-12-10T16:19:28.461Z",
+                     "file":  "pre-crash-baseline-samples.json",
+                     "orders":  10
+                 },
+    "after_recovery":  {
+                           "collected_at":  "2026-12-11T02:51:55.455Z",
+                           "file":  "post-recovery-samples.json",
+                           "orders":  10
+                       },
+    "fields_compared":  [
+                            "current_status",
+                            "tracking 条数",
+                            "updated_at",
+                            "created_at"
+                        ],
+    "orders_compared":  10,
+    "orders_with_difference":  0,
+    "details":  [
+                    {
+                        "order_no":  "ET20261117000001",
+                        "missing":  false,
+                        "status_same":  true,
+                        "tracks_same":  true,
+                        "updated_same":  true,
+                        "created_same":  true
+                    },
+                    {
+                        "order_no":  "ET20261117000002",
+                        "missing":  false,
+                        "status_same":  true,
+                        "tracks_same":  true,
+                        "updated_same":  true,
+                        "created_same":  true
+                    },
+                    {
+                        "order_no":  "ET20261117000003",
+                        "missing":  false,
+                        "status_same":  true,
+                        "tracks_same":  true,
+                        "updated_same":  true,
+                        "created_same":  true
+                    },
+                    {
+                        "order_no":  "ET20261116000004",
+                        "missing":  false,
+                        "status_same":  true,
+                        "tracks_same":  true,
+                        "updated_same":  true,
+                        "created_same":  true
+                    },
+                    {
+                        "order_no":  "ET20261115000005",
+                        "missing":  false,
+                        "status_same":  true,
+                        "tracks_same":  true,
+                        "updated_same":  true,
+                        "created_same":  true
+                    },
+                    {
+                        "order_no":  "ET20261117000006",
+                        "missing":  false,
+                        "status_same":  true,
+                        "tracks_same":  true,
+                        "updated_same":  true,
+                        "created_same":  true
+                    },
+                    {
+                        "order_no":  "ET20261117000007",
+                        "missing":  false,
+                        "status_same":  true,
+                        "tracks_same":  true,
+                        "updated_same":  true,
+                        "created_same":  true
+                    },
+                    {
+                        "order_no":  "ET20261117000008",
+                        "missing":  false,
+                        "status_same":  true,
+                        "tracks_same":  true,
+                        "updated_same":  true,
+                        "created_same":  true
+                    },
+                    {
+                        "order_no":  "ET20261211000001",
+                        "missing":  false,
+                        "status_same":  true,
+                        "tracks_same":  true,
+                        "updated_same":  true,
+                        "created_same":  true
+                    },
+                    {
+                        "order_no":  "ET20261211000002",
+                        "missing":  false,
+                        "status_same":  true,
+                        "tracks_same":  true,
+                        "updated_same":  true,
+                        "created_same":  true
+                    }
+                ],
+    "conclusion":  "恢复后 10 单在四项字段上与异常终止前基线一致（差异 0）"
+}

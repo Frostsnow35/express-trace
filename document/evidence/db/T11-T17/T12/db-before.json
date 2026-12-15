@@ -1,0 +1,35 @@
+{
+ "bag": {
+  "bag_no": "BG202612110001",
+  "status": "OPEN",
+  "order_nos": [],
+  "scans": [],
+  "updated_at": "2026-12-11T03:21:46.983Z"
+ },
+ "orders": {
+  "ET20261211000003": {
+   "order_no": "ET20261211000003",
+   "current_status": "CREATED",
+   "current_node": "待揽收",
+   "bag_no": null,
+   "tracking": [],
+   "updated_at": "2026-12-11T03:21:47.389Z"
+  },
+  "ET20261211000004": {
+   "order_no": "ET20261211000004",
+   "current_status": "CREATED",
+   "current_node": "待揽收",
+   "bag_no": null,
+   "tracking": [],
+   "updated_at": "2026-12-11T03:21:47.467Z"
+  },
+  "ET20261211000005": {
+   "order_no": "ET20261211000005",
+   "current_status": "CREATED",
+   "current_node": "待揽收",
+   "bag_no": null,
+   "tracking": [],
+   "updated_at": "2026-12-11T03:21:47.545Z"
+  }
+ }
+}

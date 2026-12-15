@@ -1,0 +1,107 @@
+{
+ "bag": {
+  "bag_no": "BG202612110004",
+  "dest_node": "D1-6 测试分拨C",
+  "status": "OPENED",
+  "order_nos": [
+   "ET20261211000006",
+   "ET20261211000007"
+  ],
+  "scans": [
+   {
+    "time": "2026-12-11T04:10:00.000Z",
+    "node": "D1-6 测试网点",
+    "action": "封袋-C",
+    "type": "SEAL"
+   },
+   {
+    "time": "2026-12-11T04:11:00.000Z",
+    "node": "D1-6 中转场",
+    "action": "发运-C",
+    "type": "DEPART"
+   },
+   {
+    "time": "2026-12-11T04:12:00.000Z",
+    "node": "D1-6 到达场",
+    "action": "到达-C",
+    "type": "ARRIVE"
+   },
+   {
+    "time": "2026-12-11T04:13:00.000Z",
+    "node": "D1-6 拆袋网点",
+    "action": "拆袋-T15",
+    "type": "OPEN"
+   }
+  ],
+  "created_at": "2026-12-11T03:21:47.189Z",
+  "updated_at": "2026-12-11T04:13:00.000Z"
+ },
+ "orders": {
+  "ET20261211000006": {
+   "order_no": "ET20261211000006",
+   "current_status": "CREATED",
+   "current_node": "D1-6 拆袋网点",
+   "bag_no": null,
+   "tracking": [
+    {
+     "time": "2026-12-11T04:10:00.000Z",
+     "node": "D1-6 测试网点",
+     "action": "[袋BG202612110004] 封袋-C",
+     "status": "CREATED"
+    },
+    {
+     "time": "2026-12-11T04:11:00.000Z",
+     "node": "D1-6 中转场",
+     "action": "[袋BG202612110004] 发运-C",
+     "status": "CREATED"
+    },
+    {
+     "time": "2026-12-11T04:12:00.000Z",
+     "node": "D1-6 到达场",
+     "action": "[袋BG202612110004] 到达-C",
+     "status": "CREATED"
+    },
+    {
+     "time": "2026-12-11T04:13:00.000Z",
+     "node": "D1-6 拆袋网点",
+     "action": "[袋BG202612110004] 拆袋-T15",
+     "status": "CREATED"
+    }
+   ],
+   "updated_at": "2026-12-11T04:13:00.000Z"
+  },
+  "ET20261211000007": {
+   "order_no": "ET20261211000007",
+   "current_status": "CREATED",
+   "current_node": "D1-6 拆袋网点",
+   "bag_no": null,
+   "tracking": [
+    {
+     "time": "2026-12-11T04:10:00.000Z",
+     "node": "D1-6 测试网点",
+     "action": "[袋BG202612110004] 封袋-C",
+     "status": "CREATED"
+    },
+    {
+     "time": "2026-12-11T04:11:00.000Z",
+     "node": "D1-6 中转场",
+     "action": "[袋BG202612110004] 发运-C",
+     "status": "CREATED"
+    },
+    {
+     "time": "2026-12-11T04:12:00.000Z",
+     "node": "D1-6 到达场",
+     "action": "[袋BG202612110004] 到达-C",
+     "status": "CREATED"
+    },
+    {
+     "time": "2026-12-11T04:13:00.000Z",
+     "node": "D1-6 拆袋网点",
+     "action": "[袋BG202612110004] 拆袋-T15",
+     "status": "CREATED"
+    }
+   ],
+   "updated_at": "2026-12-11T04:13:00.000Z"
+  }
+ }
+}

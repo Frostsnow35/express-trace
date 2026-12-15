@@ -1,0 +1,17 @@
+{
+ "at": "2026-12-10T16:14:50.619Z",
+ "counts": {
+  "orders": 10,
+  "bags": 2
+ },
+ "orders": {
+  "ET20261117000001": {
+   "order_no": "ET20261117000001",
+   "bag_no": null,
+   "current_node": "深圳南山营业点",
+   "current_status": "CREATED",
+   "tracking": [],
+   "updated_at": "2026-11-17T00:58:00.000Z"
+  }
+ }
+}

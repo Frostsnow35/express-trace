@@ -1,0 +1,7 @@
+PASS | 基线数据(应无违规) | actual=0 expected=0
+PASS | 变异:袋状态不符 | actual=true expected=true
+PASS | 变异:网点分布不符 | actual=true expected=true
+PASS | 变异:created_at 非等距 | actual=true expected=true
+PASS | 变异:unique 丢失 | actual=true expected=true
+OFFLINE-VERIFY: ALL PASS
+exit=0

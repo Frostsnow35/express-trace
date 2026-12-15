@@ -1,0 +1,17 @@
+var d = db.getSiblingDB("express_trace_explain");
+var statuses = ["CREATED","PICKED_UP","IN_TRANSIT","OUT_FOR_DELIVERY","DELIVERED"];
+var out = {};
+out.counts = { orders: d.orders.countDocuments({}), bags: d.bags.countDocuments({}) };
+out.bagRefs = { withBag: d.orders.countDocuments({bag_no:{$ne:null}}), nullBag: d.orders.countDocuments({bag_no:null}) };
+out.status = {};
+statuses.forEach(function(s){ out.status[s] = d.orders.countDocuments({current_status:s}); });
+var tl = d.orders.aggregate([{$project:{n:{$size:"$tracking"}}},{$group:{_id:null,min:{$min:"$n"},max:{$max:"$n"},sum:{$sum:"$n"}}}]).toArray()[0];
+out.tracking = tl;
+var cr = d.orders.aggregate([{$group:{_id:null,min:{$min:"$created_at"},max:{$max:"$created_at"}}}]).toArray()[0];
+out.createdAt = { min: cr.min, max: cr.max };
+out.bagsRefTotal = d.bags.aggregate([{$project:{n:{$size:"$order_nos"}}},{$group:{_id:null,s:{$sum:"$n"}}}]).toArray()[0].s;
+out.indexesOrders = d.orders.getIndexes().map(function(i){return {name:i.name,key:i.key,unique:!!i.unique};});
+out.indexesBags = d.bags.getIndexes().map(function(i){return {name:i.name,key:i.key,unique:!!i.unique};});
+out.ordersSample = d.orders.findOne({order_no:"ET20261117000001"},{_id:0,order_no:1,bag_no:1,current_status:1,"tracking":{$slice:1}});
+out.bagSample = d.bags.findOne({bag_no:"BG202611170001"},{_id:0,bag_no:1,status:1,dest_node:1,order_nos:1});
+print(JSON.stringify(out, null, 1));

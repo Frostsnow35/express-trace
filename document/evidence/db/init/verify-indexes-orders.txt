@@ -1,0 +1,48 @@
+﻿[
+ {
+  "v": 2,
+  "key": {
+   "_id": 1
+  },
+  "name": "_id_"
+ },
+ {
+  "v": 2,
+  "key": {
+   "order_no": 1
+  },
+  "name": "idx_order_no",
+  "unique": true
+ },
+ {
+  "v": 2,
+  "key": {
+   "current_status": 1,
+   "created_at": -1,
+   "_id": -1
+  },
+  "name": "idx_status_created"
+ },
+ {
+  "v": 2,
+  "key": {
+   "current_node": 1
+  },
+  "name": "idx_node"
+ },
+ {
+  "v": 2,
+  "key": {
+   "created_at": -1,
+   "_id": -1
+  },
+  "name": "idx_created"
+ },
+ {
+  "v": 2,
+  "key": {
+   "bag_no": 1
+  },
+  "name": "idx_order_bag"
+ }
+]

@@ -1,0 +1,104 @@
+{
+  "id": "e1",
+  "name": "按单号等值查询（T6 详情）",
+  "db": "express_trace_explain",
+  "filter": {
+    "order_no": "ET20261117000001"
+  },
+  "sort": null,
+  "explain": {
+    "explainVersion": "1",
+    "queryPlanner": {
+      "namespace": "express_trace_explain.orders",
+      "parsedQuery": {
+        "order_no": {
+          "$eq": "ET20261117000001"
+        }
+      },
+      "indexFilterSet": false,
+      "queryHash": "09CB95A2",
+      "planCacheShapeHash": "09CB95A2",
+      "planCacheKey": "19952CCE",
+      "optimizationTimeMillis": 0,
+      "maxIndexedOrSolutionsReached": false,
+      "maxIndexedAndSolutionsReached": false,
+      "maxScansToExplodeReached": false,
+      "prunedSimilarIndexes": false,
+      "winningPlan": {
+        "isCached": false,
+        "stage": "EXPRESS_IXSCAN",
+        "keyPattern": "{ order_no: 1 }",
+        "indexName": "idx_order_no"
+      },
+      "rejectedPlans": []
+    },
+    "executionStats": {
+      "executionSuccess": true,
+      "nReturned": 1,
+      "executionTimeMillis": 0,
+      "totalKeysExamined": 1,
+      "totalDocsExamined": 1,
+      "executionStages": {
+        "isCached": false,
+        "stage": "EXPRESS_IXSCAN",
+        "keyPattern": "{ order_no: 1 }",
+        "indexName": "idx_order_no",
+        "keysExamined": 1,
+        "docsExamined": 1,
+        "nReturned": 1
+      }
+    },
+    "queryShapeHash": "FD83C4E8FAF72DD058FBCFF7CC4010EE0D3358F3ABC827E2E584EAA88E38CF03",
+    "command": {
+      "find": "orders",
+      "filter": {
+        "order_no": "ET20261117000001"
+      },
+      "$db": "express_trace_explain"
+    },
+    "serverInfo": {
+      "host": "LAPTOP-ROA34S6Q",
+      "port": 27017,
+      "version": "8.0.14",
+      "gitVersion": "bbdb887c2ac94424af0ee8fcaad39203bdf98671"
+    },
+    "serverParameters": {
+      "internalQueryFacetBufferSizeBytes": 104857600,
+      "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+      "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+      "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+      "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+      "internalQueryProhibitBlockingMergeOnMongoS": 0,
+      "internalQueryMaxAddToSetBytes": 104857600,
+      "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+      "internalQueryFrameworkControl": "trySbeRestricted",
+      "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+    },
+    "ok": 1
+  },
+  "summary": {
+    "stages": [
+      "EXPRESS_IXSCAN"
+    ],
+    "indexNames": [
+      "idx_order_no"
+    ],
+    "nReturned": 1,
+    "totalKeysExamined": 1,
+    "totalDocsExamined": 1,
+    "executionTimeMillis": 0,
+    "hasCollscan": false,
+    "hasSort": false
+  },
+  "correctness": {
+    "returnedByQuery": 1,
+    "passed": true,
+    "sample": [
+      {
+        "order_no": "ET20261117000001",
+        "current_status": "CREATED",
+        "created_at": "2026-11-01T00:00:00.000Z"
+      }
+    ]
+  }
+}

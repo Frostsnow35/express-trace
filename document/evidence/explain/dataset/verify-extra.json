@@ -1,0 +1,42 @@
+{
+ "bagStatus": [
+  {
+   "_id": "ARRIVED",
+   "n": 40
+  },
+  {
+   "_id": "IN_TRANSIT",
+   "n": 40
+  },
+  {
+   "_id": "OPEN",
+   "n": 40
+  },
+  {
+   "_id": "OPENED",
+   "n": 40
+  },
+  {
+   "_id": "SEALED",
+   "n": 40
+  }
+ ],
+ "bagDest": [
+  {
+   "_id": "北京海淀分拨",
+   "n": 66
+  },
+  {
+   "_id": "武汉中转场",
+   "n": 67
+  },
+  {
+   "_id": "深圳南山分拨",
+   "n": 67
+  }
+ ],
+ "createdAtCheck": {
+  "count": 5000,
+  "maxDeviationMs": 0
+ }
+}

@@ -1,0 +1,4 @@
+POST http://127.0.0.1:3000/api/v1/bags/BG202612110002/items
+POST http://127.0.0.1:3000/api/v1/bags/BG202612110003/items
+body: {"order_no":"ET20261211000010"}
+（两请求并行发出）
