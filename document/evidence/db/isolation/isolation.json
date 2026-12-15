@@ -1,0 +1,71 @@
+{
+ "databases": [
+  {
+   "name": "admin",
+   "size": {
+    "high": 0,
+    "low": 40960,
+    "unsigned": false
+   }
+  },
+  {
+   "name": "config",
+   "size": {
+    "high": 0,
+    "low": 114688,
+    "unsigned": false
+   }
+  },
+  {
+   "name": "express_trace",
+   "size": {
+    "high": 0,
+    "low": 479232,
+    "unsigned": false
+   }
+  },
+  {
+   "name": "express_trace_bench",
+   "size": {
+    "high": 0,
+    "low": 57344,
+    "unsigned": false
+   }
+  },
+  {
+   "name": "express_trace_explain",
+   "size": {
+    "high": 0,
+    "low": 1232896,
+    "unsigned": false
+   }
+  },
+  {
+   "name": "local",
+   "size": {
+    "high": 0,
+    "low": 73728,
+    "unsigned": false
+   }
+  }
+ ],
+ "formal": {
+  "orders": 18,
+  "bags": 7
+ },
+ "explain": {
+  "orders": 5000,
+  "bags": 200
+ },
+ "bench": {
+  "orders": 100,
+  "bags": 1,
+  "scans": 100,
+  "trackMin": {
+   "_id": null,
+   "min": 55,
+   "max": 55
+  }
+ },
+ "benchBagOrderNos": 100
+}

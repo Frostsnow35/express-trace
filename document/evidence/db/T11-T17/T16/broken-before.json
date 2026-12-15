@@ -1,0 +1,32 @@
+{
+ "bag": {
+  "bag_no": "BG202612110005",
+  "dest_node": "D1-6 测试分拨D",
+  "status": "OPEN",
+  "order_nos": [
+   "ET20261211000008",
+   "ET20261211000009"
+  ],
+  "scans": [],
+  "created_at": "2026-12-11T03:21:47.260Z",
+  "updated_at": "2026-12-11T03:28:46.198Z"
+ },
+ "orders": {
+  "ET20261211000008": {
+   "order_no": "ET20261211000008",
+   "current_status": "CREATED",
+   "current_node": "待揽收",
+   "bag_no": "BG202612110005",
+   "tracking": [],
+   "updated_at": "2026-12-11T03:28:46.138Z"
+  },
+  "ET20261211000009": {
+   "order_no": "ET20261211000009",
+   "current_status": "CREATED",
+   "current_node": "待揽收",
+   "bag_no": "BG202612110005",
+   "tracking": [],
+   "updated_at": "2026-12-11T03:28:46.198Z"
+  }
+ }
+}

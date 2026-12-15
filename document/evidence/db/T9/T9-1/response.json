@@ -1,0 +1,1 @@
+{"code":0,"message":"ok","data":{"order_no":"ET20261117000003","current_node":"武汉中转场","current_status":"IN_TRANSIT","tracking":[{"time":"2026-11-17T06:00:00.000Z","node":"武汉洪山营业点","action":"已揽收，快递员吴十取件","status":"PICKED_UP"},{"time":"2026-11-17T18:30:00.000Z","node":"武汉中转场","action":"快件到达武汉中转场，发往长沙","status":"IN_TRANSIT"}]}}

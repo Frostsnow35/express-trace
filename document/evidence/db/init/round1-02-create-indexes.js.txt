@@ -1,0 +1,13 @@
+﻿✔ 索引就绪：
+[
+  '_id_',
+  'idx_order_no',
+  'idx_status_created',
+  'idx_node',
+  'idx_created',
+  'idx_order_bag'
+]
+[
+  '_id_',
+  'idx_bag_no'
+]

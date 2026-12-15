@@ -1,0 +1,236 @@
+{
+  "id": "e5",
+  "name": "单号前缀模糊 + 默认排序（额外复核）",
+  "db": "express_trace_explain",
+  "filter": {
+    "order_no": {
+      "$regex": "^ET20261117"
+    }
+  },
+  "sort": {
+    "created_at": -1,
+    "_id": -1
+  },
+  "explain": {
+    "explainVersion": "1",
+    "queryPlanner": {
+      "namespace": "express_trace_explain.orders",
+      "parsedQuery": {
+        "order_no": {
+          "$regex": "^ET20261117"
+        }
+      },
+      "indexFilterSet": false,
+      "queryHash": "9680BB2A",
+      "planCacheShapeHash": "9680BB2A",
+      "planCacheKey": "C151CC4C",
+      "optimizationTimeMillis": 0,
+      "maxIndexedOrSolutionsReached": false,
+      "maxIndexedAndSolutionsReached": false,
+      "maxScansToExplodeReached": false,
+      "prunedSimilarIndexes": false,
+      "winningPlan": {
+        "isCached": false,
+        "stage": "FETCH",
+        "filter": {
+          "order_no": {
+            "$regex": "^ET20261117"
+          }
+        },
+        "inputStage": {
+          "stage": "IXSCAN",
+          "keyPattern": {
+            "created_at": -1,
+            "_id": -1
+          },
+          "indexName": "idx_created",
+          "isMultiKey": false,
+          "multiKeyPaths": {
+            "created_at": [],
+            "_id": []
+          },
+          "isUnique": false,
+          "isSparse": false,
+          "isPartial": false,
+          "indexVersion": 2,
+          "direction": "forward",
+          "indexBounds": {
+            "created_at": [
+              "[MaxKey, MinKey]"
+            ],
+            "_id": [
+              "[MaxKey, MinKey]"
+            ]
+          }
+        }
+      },
+      "rejectedPlans": [
+        {
+          "isCached": false,
+          "stage": "SORT",
+          "sortPattern": {
+            "created_at": -1,
+            "_id": -1
+          },
+          "memLimit": 104857600,
+          "type": "simple",
+          "inputStage": {
+            "stage": "FETCH",
+            "inputStage": {
+              "stage": "IXSCAN",
+              "keyPattern": {
+                "order_no": 1
+              },
+              "indexName": "idx_order_no",
+              "isMultiKey": false,
+              "multiKeyPaths": {
+                "order_no": []
+              },
+              "isUnique": true,
+              "isSparse": false,
+              "isPartial": false,
+              "indexVersion": 2,
+              "direction": "forward",
+              "indexBounds": {
+                "order_no": [
+                  "[\"ET20261117\", \"ET20261118\")",
+                  "[/^ET20261117/, /^ET20261117/]"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "executionStats": {
+      "executionSuccess": true,
+      "nReturned": 5000,
+      "executionTimeMillis": 6,
+      "totalKeysExamined": 5000,
+      "totalDocsExamined": 5000,
+      "executionStages": {
+        "isCached": false,
+        "stage": "FETCH",
+        "filter": {
+          "order_no": {
+            "$regex": "^ET20261117"
+          }
+        },
+        "nReturned": 5000,
+        "executionTimeMillisEstimate": 0,
+        "works": 5001,
+        "advanced": 5000,
+        "needTime": 0,
+        "needYield": 0,
+        "saveState": 0,
+        "restoreState": 0,
+        "isEOF": 1,
+        "docsExamined": 5000,
+        "alreadyHasObj": 0,
+        "inputStage": {
+          "stage": "IXSCAN",
+          "nReturned": 5000,
+          "executionTimeMillisEstimate": 0,
+          "works": 5001,
+          "advanced": 5000,
+          "needTime": 0,
+          "needYield": 0,
+          "saveState": 0,
+          "restoreState": 0,
+          "isEOF": 1,
+          "keyPattern": {
+            "created_at": -1,
+            "_id": -1
+          },
+          "indexName": "idx_created",
+          "isMultiKey": false,
+          "multiKeyPaths": {
+            "created_at": [],
+            "_id": []
+          },
+          "isUnique": false,
+          "isSparse": false,
+          "isPartial": false,
+          "indexVersion": 2,
+          "direction": "forward",
+          "indexBounds": {
+            "created_at": [
+              "[MaxKey, MinKey]"
+            ],
+            "_id": [
+              "[MaxKey, MinKey]"
+            ]
+          },
+          "keysExamined": 5000,
+          "seeks": 1,
+          "dupsTested": 0,
+          "dupsDropped": 0
+        }
+      }
+    },
+    "queryShapeHash": "8085F776EFDA2E7722BB590121ECAFC3493780D2D842F7DB750B029174F723F1",
+    "command": {
+      "find": "orders",
+      "filter": {
+        "order_no": {
+          "$regex": "^ET20261117"
+        }
+      },
+      "sort": {
+        "created_at": -1,
+        "_id": -1
+      },
+      "$db": "express_trace_explain"
+    },
+    "serverInfo": {
+      "host": "LAPTOP-ROA34S6Q",
+      "port": 27017,
+      "version": "8.0.14",
+      "gitVersion": "bbdb887c2ac94424af0ee8fcaad39203bdf98671"
+    },
+    "serverParameters": {
+      "internalQueryFacetBufferSizeBytes": 104857600,
+      "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+      "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+      "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+      "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+      "internalQueryProhibitBlockingMergeOnMongoS": 0,
+      "internalQueryMaxAddToSetBytes": 104857600,
+      "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+      "internalQueryFrameworkControl": "trySbeRestricted",
+      "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+    },
+    "ok": 1
+  },
+  "summary": {
+    "stages": [
+      "FETCH",
+      "IXSCAN"
+    ],
+    "indexNames": [
+      "idx_created"
+    ],
+    "nReturned": 5000,
+    "totalKeysExamined": 5000,
+    "totalDocsExamined": 5000,
+    "executionTimeMillis": 6,
+    "hasCollscan": false,
+    "hasSort": false
+  },
+  "correctness": {
+    "returnedByQuery": 5000,
+    "passed": true,
+    "sample": [
+      {
+        "order_no": "ET20261117005000",
+        "current_status": "DELIVERED",
+        "created_at": "2026-11-17T00:00:00.000Z"
+      },
+      {
+        "order_no": "ET20261117004999",
+        "current_status": "OUT_FOR_DELIVERY",
+        "created_at": "2026-11-16T23:55:23.465Z"
+      }
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+{
+ "bags": {
+  "BG202612110002": {
+   "bag_no": "BG202612110002",
+   "status": "OPEN",
+   "order_nos": [],
+   "scans": [],
+   "updated_at": "2026-12-11T03:21:47.085Z"
+  },
+  "BG202612110003": {
+   "bag_no": "BG202612110003",
+   "status": "OPEN",
+   "order_nos": [],
+   "scans": [],
+   "updated_at": "2026-12-11T03:21:47.135Z"
+  }
+ },
+ "order": {
+  "order_no": "ET20261211000010",
+  "current_status": "CREATED",
+  "bag_no": null,
+  "tracking": [],
+  "updated_at": "2026-12-11T03:21:47.859Z"
+ }
+}

@@ -1,0 +1,1 @@
+{"code":0,"message":"ok","data":{"total":10,"items":[{"status":"CREATED","label":"已创建","count":1},{"status":"PICKED_UP","label":"已揽收","count":6},{"status":"IN_TRANSIT","label":"中转运输","count":1},{"status":"OUT_FOR_DELIVERY","label":"派送中","count":1},{"status":"DELIVERED","label":"已签收","count":1}]}}

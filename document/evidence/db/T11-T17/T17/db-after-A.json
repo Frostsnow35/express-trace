@@ -1,0 +1,67 @@
+{
+ "bag": {
+  "bag_no": "BG202612110001",
+  "status": "SEALED",
+  "order_nos": [
+   "ET20261211000003",
+   "ET20261211000004",
+   "ET20261211000005"
+  ],
+  "scans": [
+   {
+    "time": "2026-12-11T04:00:00.000Z",
+    "node": "D1-6 测试网点",
+    "action": "封袋-T12",
+    "type": "SEAL"
+   }
+  ],
+  "updated_at": "2026-12-11T04:00:00.000Z"
+ },
+ "orders": {
+  "ET20261211000003": {
+   "order_no": "ET20261211000003",
+   "current_status": "CREATED",
+   "current_node": "D1-6 测试网点",
+   "bag_no": "BG202612110001",
+   "tracking": [
+    {
+     "time": "2026-12-11T04:00:00.000Z",
+     "node": "D1-6 测试网点",
+     "action": "[袋BG202612110001] 封袋-T12",
+     "status": "CREATED"
+    }
+   ],
+   "updated_at": "2026-12-11T04:00:00.000Z"
+  },
+  "ET20261211000004": {
+   "order_no": "ET20261211000004",
+   "current_status": "CREATED",
+   "current_node": "D1-6 测试网点",
+   "bag_no": "BG202612110001",
+   "tracking": [
+    {
+     "time": "2026-12-11T04:00:00.000Z",
+     "node": "D1-6 测试网点",
+     "action": "[袋BG202612110001] 封袋-T12",
+     "status": "CREATED"
+    }
+   ],
+   "updated_at": "2026-12-11T04:00:00.000Z"
+  },
+  "ET20261211000005": {
+   "order_no": "ET20261211000005",
+   "current_status": "CREATED",
+   "current_node": "D1-6 测试网点",
+   "bag_no": "BG202612110001",
+   "tracking": [
+    {
+     "time": "2026-12-11T04:00:00.000Z",
+     "node": "D1-6 测试网点",
+     "action": "[袋BG202612110001] 封袋-T12",
+     "status": "CREATED"
+    }
+   ],
+   "updated_at": "2026-12-11T04:00:00.000Z"
+  }
+ }
+}

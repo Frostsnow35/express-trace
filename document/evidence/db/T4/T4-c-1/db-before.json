@@ -1,0 +1,17 @@
+{
+ "at": "2026-12-10T16:14:49.245Z",
+ "counts": {
+  "orders": 10,
+  "bags": 2
+ },
+ "orders": {
+  "ET20261211000002": {
+   "order_no": "ET20261211000002",
+   "current_status": "CREATED",
+   "current_node": "待揽收",
+   "bag_no": null,
+   "tracking": [],
+   "updated_at": "2026-12-10T16:14:41.149Z"
+  }
+ }
+}

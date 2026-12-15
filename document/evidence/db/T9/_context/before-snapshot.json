@@ -1,0 +1,190 @@
+{
+ "at": "2026-12-11T02:59:44.193Z",
+ "counts": {
+  "orders": 10,
+  "bags": 2
+ },
+ "orders": {
+  "ET20261115000005": {
+   "status": "DELIVERED",
+   "node": "杭州西湖营业点",
+   "bag": null,
+   "updated": "2026-11-16T08:45:00.000Z",
+   "tracks": [
+    {
+     "time": "2026-11-15T03:00:00.000Z",
+     "node": "南京鼓楼营业点",
+     "action": "已揽收，快递员韩六取件",
+     "status": "PICKED_UP"
+    },
+    {
+     "time": "2026-11-15T14:00:00.000Z",
+     "node": "南京中转场",
+     "action": "快件离开南京中转场，发往杭州",
+     "status": "IN_TRANSIT"
+    },
+    {
+     "time": "2026-11-16T04:00:00.000Z",
+     "node": "杭州西湖营业点",
+     "action": "快件到达派送网点，安排派送",
+     "status": "OUT_FOR_DELIVERY"
+    },
+    {
+     "time": "2026-11-16T08:45:00.000Z",
+     "node": "杭州西湖营业点",
+     "action": "快件已签收，签收人：本人",
+     "status": "DELIVERED"
+    }
+   ]
+  },
+  "ET20261116000004": {
+   "status": "OUT_FOR_DELIVERY",
+   "node": "西安小寨营业点",
+   "bag": null,
+   "updated": "2026-11-17T10:00:00.000Z",
+   "tracks": [
+    {
+     "time": "2026-11-16T01:00:00.000Z",
+     "node": "成都武侯营业点",
+     "action": "已揽收，快递员褚三取件",
+     "status": "PICKED_UP"
+    },
+    {
+     "time": "2026-11-16T12:00:00.000Z",
+     "node": "成都中转场",
+     "action": "快件离开成都中转场，发往西安",
+     "status": "IN_TRANSIT"
+    },
+    {
+     "time": "2026-11-17T10:00:00.000Z",
+     "node": "西安小寨营业点",
+     "action": "快件到达派送网点，安排派送",
+     "status": "OUT_FOR_DELIVERY"
+    }
+   ]
+  },
+  "ET20261117000001": {
+   "status": "CREATED",
+   "node": "深圳南山营业点",
+   "bag": null,
+   "updated": "2026-11-17T00:58:00.000Z",
+   "tracks": []
+  },
+  "ET20261117000002": {
+   "status": "PICKED_UP",
+   "node": "广州天河营业点",
+   "bag": "BG202611170001",
+   "updated": "2026-11-17T02:30:00.000Z",
+   "tracks": [
+    {
+     "time": "2026-11-17T02:30:00.000Z",
+     "node": "广州天河营业点",
+     "action": "已揽收，快递员陈七取件",
+     "status": "PICKED_UP"
+    }
+   ]
+  },
+  "ET20261117000003": {
+   "status": "IN_TRANSIT",
+   "node": "武汉中转场",
+   "bag": null,
+   "updated": "2026-11-17T18:30:00.000Z",
+   "tracks": [
+    {
+     "time": "2026-11-17T06:00:00.000Z",
+     "node": "武汉洪山营业点",
+     "action": "已揽收，快递员吴十取件",
+     "status": "PICKED_UP"
+    },
+    {
+     "time": "2026-11-17T18:30:00.000Z",
+     "node": "武汉中转场",
+     "action": "快件到达武汉中转场，发往长沙",
+     "status": "IN_TRANSIT"
+    }
+   ]
+  },
+  "ET20261117000006": {
+   "status": "PICKED_UP",
+   "node": "广州天河营业点",
+   "bag": "BG202611170001",
+   "updated": "2026-11-17T03:00:00.000Z",
+   "tracks": [
+    {
+     "time": "2026-11-17T03:00:00.000Z",
+     "node": "广州天河营业点",
+     "action": "已揽收，快递员陈七取件",
+     "status": "PICKED_UP"
+    }
+   ]
+  },
+  "ET20261117000007": {
+   "status": "PICKED_UP",
+   "node": "成都武侯营业点",
+   "bag": "BG202611160002",
+   "updated": "2026-11-16T07:00:00.000Z",
+   "tracks": [
+    {
+     "time": "2026-11-16T07:00:00.000Z",
+     "node": "成都武侯营业点",
+     "action": "已揽收，快递员褚三取件",
+     "status": "PICKED_UP"
+    }
+   ]
+  },
+  "ET20261117000008": {
+   "status": "PICKED_UP",
+   "node": "成都武侯营业点",
+   "bag": "BG202611160002",
+   "updated": "2026-11-16T07:20:00.000Z",
+   "tracks": [
+    {
+     "time": "2026-11-16T07:20:00.000Z",
+     "node": "成都武侯营业点",
+     "action": "已揽收，快递员褚三取件",
+     "status": "PICKED_UP"
+    }
+   ]
+  },
+  "ET20261211000001": {
+   "status": "PICKED_UP",
+   "node": "深圳南山营业点",
+   "bag": null,
+   "updated": "2026-12-11T02:00:00.000Z",
+   "tracks": [
+    {
+     "time": "2026-12-11T02:00:00.000Z",
+     "node": "深圳南山营业点",
+     "action": "已揽收（D1-2 T3）",
+     "status": "PICKED_UP"
+    }
+   ]
+  },
+  "ET20261211000002": {
+   "status": "PICKED_UP",
+   "node": "广州天河营业点",
+   "bag": null,
+   "updated": "2026-12-11T04:00:00.000Z",
+   "tracks": [
+    {
+     "time": "2026-12-11T04:00:00.000Z",
+     "node": "广州天河营业点",
+     "action": "合法揽收（T5 基线）",
+     "status": "PICKED_UP"
+    }
+   ]
+  }
+ },
+ "bags": {
+  "BG202611170001": {
+   "status": "IN_TRANSIT",
+   "dest": "武汉中转场",
+   "n": 2
+  },
+  "BG202611160002": {
+   "status": "BROKEN",
+   "dest": "西安中转场",
+   "n": 2
+  }
+ }
+}

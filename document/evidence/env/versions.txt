@@ -1,0 +1,63 @@
+# 环境版本核对（D5 采集）
+
+采集时间：2026-12-11 11:50（+08:00）
+采集方式：各程序 `--version` / `-v`；后端依赖读取已安装的 `code/backend/node_modules/<pkg>/package.json` 的 `version` 字段（非 package.json 版本范围推断）。
+用途：核对验收报告 §2.1 版本表；以下为**当前环境实测**，不能自动证明此前各测试时刻版本完全一致。
+
+## 系统
+
+```
+Windows: Microsoft Windows NT 10.0.26100.0
+注册表 ProductName: Windows 10 Home China（Build 26100；Windows 11 在注册表中仍沿用该 ProductName，报告按版本号记作 Windows 11）
+```
+
+## 数据库工具
+
+```
+$ mongod --version
+db version v8.0.14
+
+$ mongosh --version
+2.14.3
+
+$ mongodump --version
+mongodump version: 100.14.0
+```
+
+## 运行时
+
+```
+$ node -v
+v24.24.0
+
+$ npm -v
+11.21.3
+
+$ git --version
+git version 2.56.1.windows.2
+```
+
+## 后端已安装依赖
+
+```
+express  4.22.3
+mongoose 8.24.10
+dotenv   16.6.1
+```
+
+## 与报告 §2.1 的核对
+
+| 项 | 报告值 | 本次实测 | 一致 |
+|---|---|---|---|
+| Windows | Windows 11（NT 10.0.26100） | NT 10.0.26100.0 | ✅ |
+| MongoDB Server | 8.0.14 | 8.0.14 | ✅ |
+| mongosh | 2.14.3 | 2.14.3 | ✅ |
+| Database Tools | 100.14.0 | 100.14.0 | ✅ |
+| Node.js | 24.24.0 | v24.24.0 | ✅ |
+| npm | 11.21.3 | 11.21.3 | ✅ |
+| express | 4.22.3 | 4.22.3 | ✅ |
+| mongoose | 8.24.10 | 8.24.10 | ✅ |
+| dotenv | 16.6.1 | 16.6.1 | ✅ |
+| Git | 报告未列 | 2.56.1.windows.2 | — |
+
+结论：除报告未列 Git 版本外，其余逐项一致；无需修改 §2.1。

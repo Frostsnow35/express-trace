@@ -1,0 +1,62 @@
+﻿{
+ "orders": {
+  "validationLevel": "moderate",
+  "validationAction": "error",
+  "required": [
+   "order_no",
+   "sender",
+   "receiver",
+   "package",
+   "current_status",
+   "current_node",
+   "tracking",
+   "created_at",
+   "updated_at"
+  ],
+  "statusEnum": [
+   "CREATED",
+   "PICKED_UP",
+   "IN_TRANSIT",
+   "OUT_FOR_DELIVERY",
+   "DELIVERED"
+  ],
+  "orderNoPattern": "^ET[0-9]{14}$",
+  "bagNoPattern": "^BG[0-9]{12}$",
+  "trackingRequired": [
+   "time",
+   "node",
+   "action",
+   "status"
+  ]
+ },
+ "bags": {
+  "validationLevel": "moderate",
+  "validationAction": "error",
+  "required": [
+   "bag_no",
+   "dest_node",
+   "status",
+   "order_nos",
+   "scans",
+   "created_at",
+   "updated_at"
+  ],
+  "statusEnum": [
+   "OPEN",
+   "SEALED",
+   "IN_TRANSIT",
+   "ARRIVED",
+   "OPENED",
+   "BROKEN",
+   "LOST"
+  ],
+  "bagNoPattern": "^BG[0-9]{12}$",
+  "scanTypeEnum": [
+   "SEAL",
+   "DEPART",
+   "ARRIVE",
+   "OPEN",
+   "EXCEPTION"
+  ]
+ }
+}
