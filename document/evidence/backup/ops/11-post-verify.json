@@ -1,0 +1,294 @@
+{
+  "time": "2026-12-17T21:55:08+08:00",
+  "counts": {
+    "orders": 8,
+    "bags": 2,
+    "counters": 0
+  },
+  "countsMatch": true,
+  "collectionsMatch": true,
+  "orderNosMatch": true,
+  "bagNosMatch": true,
+  "indexesMatch": true,
+  "validatorMatch": true,
+  "sampleOrdersEqual": true,
+  "sampleBagsEqual": true,
+  "validatorPost": {
+    "bags": {
+      "validationLevel": "moderate",
+      "validationAction": "error",
+      "validator": {
+        "$jsonSchema": {
+          "bsonType": "object",
+          "required": [
+            "bag_no",
+            "dest_node",
+            "status",
+            "order_nos",
+            "scans",
+            "created_at",
+            "updated_at"
+          ],
+          "properties": {
+            "bag_no": {
+              "bsonType": "string",
+              "pattern": "^BG[0-9]{12}$",
+              "description": "袋号：BG + yyyyMMdd + 4位序列（BR-06）"
+            },
+            "dest_node": {
+              "bsonType": "string"
+            },
+            "status": {
+              "enum": [
+                "OPEN",
+                "SEALED",
+                "IN_TRANSIT",
+                "ARRIVED",
+                "OPENED",
+                "BROKEN",
+                "LOST"
+              ]
+            },
+            "order_nos": {
+              "bsonType": "array",
+              "items": {
+                "bsonType": "string"
+              },
+              "description": "袋内件清单（FR-08 装件登记）"
+            },
+            "scans": {
+              "bsonType": "array",
+              "items": {
+                "bsonType": "object",
+                "required": [
+                  "time",
+                  "node",
+                  "action",
+                  "type"
+                ],
+                "properties": {
+                  "time": {
+                    "bsonType": "date"
+                  },
+                  "node": {
+                    "bsonType": "string"
+                  },
+                  "action": {
+                    "bsonType": "string"
+                  },
+                  "type": {
+                    "enum": [
+                      "SEAL",
+                      "DEPART",
+                      "ARRIVE",
+                      "OPEN",
+                      "EXCEPTION"
+                    ]
+                  }
+                }
+              }
+            },
+            "created_at": {
+              "bsonType": "date"
+            },
+            "updated_at": {
+              "bsonType": "date"
+            }
+          }
+        }
+      }
+    },
+    "counters": {
+      "validationLevel": null,
+      "validationAction": null,
+      "validator": null
+    },
+    "orders": {
+      "validationLevel": "moderate",
+      "validationAction": "error",
+      "validator": {
+        "$jsonSchema": {
+          "bsonType": "object",
+          "required": [
+            "order_no",
+            "sender",
+            "receiver",
+            "package",
+            "current_status",
+            "current_node",
+            "tracking",
+            "created_at",
+            "updated_at"
+          ],
+          "properties": {
+            "order_no": {
+              "bsonType": "string",
+              "pattern": "^ET[0-9]{14}$",
+              "description": "订单编号：ET + yyyyMMdd(8) + 6位序列，共14位数字（BR-03）"
+            },
+            "sender": {
+              "bsonType": "object",
+              "required": [
+                "name",
+                "phone",
+                "address"
+              ],
+              "properties": {
+                "name": {
+                  "bsonType": "string"
+                },
+                "phone": {
+                  "bsonType": "string"
+                },
+                "address": {
+                  "bsonType": "string"
+                }
+              }
+            },
+            "receiver": {
+              "bsonType": "object",
+              "required": [
+                "name",
+                "phone",
+                "address"
+              ],
+              "properties": {
+                "name": {
+                  "bsonType": "string"
+                },
+                "phone": {
+                  "bsonType": "string"
+                },
+                "address": {
+                  "bsonType": "string"
+                }
+              }
+            },
+            "package": {
+              "bsonType": "object",
+              "required": [
+                "weight_kg",
+                "quantity",
+                "category"
+              ],
+              "properties": {
+                "weight_kg": {
+                  "bsonType": [
+                    "double",
+                    "int",
+                    "long",
+                    "decimal"
+                  ],
+                  "minimum": 0
+                },
+                "quantity": {
+                  "bsonType": [
+                    "int",
+                    "long",
+                    "double"
+                  ],
+                  "minimum": 1
+                },
+                "category": {
+                  "bsonType": "string"
+                },
+                "remark": {
+                  "bsonType": "string"
+                }
+              }
+            },
+            "current_status": {
+              "enum": [
+                "CREATED",
+                "PICKED_UP",
+                "IN_TRANSIT",
+                "OUT_FOR_DELIVERY",
+                "DELIVERED"
+              ]
+            },
+            "current_node": {
+              "bsonType": "string"
+            },
+            "bag_no": {
+              "bsonType": [
+                "string",
+                "null"
+              ],
+              "pattern": "^BG[0-9]{12}$",
+              "description": "当前所在集包袋（BG + yyyyMMdd(8) + 4位序列）；null 表示不在袋（BR-06/08）"
+            },
+            "tracking": {
+              "bsonType": "array",
+              "items": {
+                "bsonType": "object",
+                "required": [
+                  "time",
+                  "node",
+                  "action",
+                  "status"
+                ],
+                "properties": {
+                  "time": {
+                    "bsonType": "date"
+                  },
+                  "node": {
+                    "bsonType": "string"
+                  },
+                  "action": {
+                    "bsonType": "string"
+                  },
+                  "status": {
+                    "enum": [
+                      "CREATED",
+                      "PICKED_UP",
+                      "IN_TRANSIT",
+                      "OUT_FOR_DELIVERY",
+                      "DELIVERED"
+                    ]
+                  }
+                }
+              }
+            },
+            "created_at": {
+              "bsonType": "date"
+            },
+            "updated_at": {
+              "bsonType": "date"
+            }
+          }
+        }
+      }
+    }
+  },
+  "indexNamesPost": {
+    "bags": [
+      "_id_",
+      "idx_bag_no"
+    ],
+    "counters": [
+      "_id_",
+      "key_1"
+    ],
+    "orders": [
+      "_id_",
+      "idx_status_created",
+      "idx_node",
+      "idx_created",
+      "idx_order_bag",
+      "idx_order_no"
+    ]
+  },
+  "restoredBeforeReindex": {
+    "countsMatch": true,
+    "collectionsMatch": true,
+    "orderNosMatch": true,
+    "bagNosMatch": true,
+    "indexesMatch": true,
+    "validatorMatch": true,
+    "sampleOrdersEqual": true,
+    "sampleBagsEqual": true
+  },
+  "indexesMatchMethod": "compare sorted by index name (name/key/unique); order-insensitive",
+  "ordersIndexOrderChangedAfterRestore": true,
+  "note": "首次比较按数组顺序导致 indexesMatch 误报；按索引名排序后 indexes/keys/unique 完全一致（无多无少），仅 orders 索引顺序在恢复后变化。"
+}
