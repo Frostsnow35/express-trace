@@ -32,4 +32,6 @@ mongosh mongodb://127.0.0.1:27017 --eval "print(db.getSiblingDB('express_trace')
 
 一键验证脚本：`data/init/04-verify-backup.sh`（seed → dump → drop → restore → count，对照 document/04 测试项 T10）。
 
-当前归档：`20261117/express_trace_20261117.archive.gz`（8 单 2 袋）。
+当前归档（终版，T10 使用）：`20261217/express_trace_20261217.archive.gz`（8 单 2 袋；SHA-256 见同目录 `.sha256`）。历史归档：`20261117/express_trace_20261117.archive.gz`（8 单 2 袋）。
+
+> T10 实测：本环境（MongoDB 7.0.50 / Database Tools 100.20.1）中恢复后索引与 validator 均随归档携带；执行记录见 `document/evidence/backup/ops/`。文档 `04 §5` 的"archive 不携带索引定义"表述与实际不符，差异登记见 `document/evidence/doc-consistency.md` D15。

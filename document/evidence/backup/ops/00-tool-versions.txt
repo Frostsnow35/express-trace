@@ -1,0 +1,32 @@
+## mongod
+db version v7.0.50
+Build Info: {
+    "version": "7.0.50",
+    "gitVersion": "1d048c2294aeba3b4fb21b8d1de1ed1735750a77",
+    "modules": [],
+    "allocator": "tcmalloc",
+    "environment": {
+        "distmod": "windows",
+        "distarch": "x86_64",
+        "target_arch": "x86_64"
+    }
+}
+
+## mongodump
+mongodump version: 100.20.1
+git version: 99fd6bc7140e31e0287a9b4ef7e03194d834c7f0
+Go version: go1.27.3
+   os: windows
+   arch: amd64
+   compiler: gc
+
+## mongorestore
+mongorestore version: 100.20.1
+git version: 99fd6bc7140e31e0287a9b4ef7e03194d834c7f0
+Go version: go1.27.3
+   os: windows
+   arch: amd64
+   compiler: gc
+
+## mongosh
+2.14.2

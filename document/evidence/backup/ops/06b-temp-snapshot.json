@@ -1,0 +1,614 @@
+{
+  "db": "express_trace_restore_check",
+  "time": "2026-12-17T13:36:34.545Z",
+  "collections": [
+    "bags",
+    "counters",
+    "orders"
+  ],
+  "counts": {
+    "orders": 8,
+    "bags": 2,
+    "counters": 0
+  },
+  "indexes": {
+    "bags": [
+      {
+        "v": 2,
+        "key": {
+          "_id": 1
+        },
+        "name": "_id_"
+      },
+      {
+        "v": 2,
+        "key": {
+          "bag_no": 1
+        },
+        "name": "idx_bag_no",
+        "unique": true
+      }
+    ],
+    "counters": [
+      {
+        "v": 2,
+        "key": {
+          "_id": 1
+        },
+        "name": "_id_"
+      },
+      {
+        "v": 2,
+        "key": {
+          "key": 1
+        },
+        "name": "key_1",
+        "background": true,
+        "unique": true
+      }
+    ],
+    "orders": [
+      {
+        "v": 2,
+        "key": {
+          "_id": 1
+        },
+        "name": "_id_"
+      },
+      {
+        "v": 2,
+        "key": {
+          "order_no": 1
+        },
+        "name": "idx_order_no",
+        "unique": true
+      },
+      {
+        "v": 2,
+        "key": {
+          "current_status": 1,
+          "created_at": -1,
+          "_id": -1
+        },
+        "name": "idx_status_created"
+      },
+      {
+        "v": 2,
+        "key": {
+          "current_node": 1
+        },
+        "name": "idx_node"
+      },
+      {
+        "v": 2,
+        "key": {
+          "created_at": -1,
+          "_id": -1
+        },
+        "name": "idx_created"
+      },
+      {
+        "v": 2,
+        "key": {
+          "bag_no": 1
+        },
+        "name": "idx_order_bag"
+      }
+    ]
+  },
+  "infos": {
+    "bags": {
+      "name": "bags",
+      "type": "collection",
+      "options": {
+        "validator": {
+          "$jsonSchema": {
+            "bsonType": "object",
+            "required": [
+              "bag_no",
+              "dest_node",
+              "status",
+              "order_nos",
+              "scans",
+              "created_at",
+              "updated_at"
+            ],
+            "properties": {
+              "bag_no": {
+                "bsonType": "string",
+                "pattern": "^BG[0-9]{12}$",
+                "description": "袋号：BG + yyyyMMdd + 4位序列（BR-06）"
+              },
+              "dest_node": {
+                "bsonType": "string"
+              },
+              "status": {
+                "enum": [
+                  "OPEN",
+                  "SEALED",
+                  "IN_TRANSIT",
+                  "ARRIVED",
+                  "OPENED",
+                  "BROKEN",
+                  "LOST"
+                ]
+              },
+              "order_nos": {
+                "bsonType": "array",
+                "items": {
+                  "bsonType": "string"
+                },
+                "description": "袋内件清单（FR-08 装件登记）"
+              },
+              "scans": {
+                "bsonType": "array",
+                "items": {
+                  "bsonType": "object",
+                  "required": [
+                    "time",
+                    "node",
+                    "action",
+                    "type"
+                  ],
+                  "properties": {
+                    "time": {
+                      "bsonType": "date"
+                    },
+                    "node": {
+                      "bsonType": "string"
+                    },
+                    "action": {
+                      "bsonType": "string"
+                    },
+                    "type": {
+                      "enum": [
+                        "SEAL",
+                        "DEPART",
+                        "ARRIVE",
+                        "OPEN",
+                        "EXCEPTION"
+                      ]
+                    }
+                  }
+                }
+              },
+              "created_at": {
+                "bsonType": "date"
+              },
+              "updated_at": {
+                "bsonType": "date"
+              }
+            }
+          }
+        },
+        "validationLevel": "moderate",
+        "validationAction": "error"
+      },
+      "info": {
+        "readOnly": false,
+        "uuid": {
+          "$binary": {
+            "base64": "2IfyyG+dRL2sZpmu9nI++Q==",
+            "subType": "04"
+          }
+        }
+      },
+      "idIndex": {
+        "v": 2,
+        "key": {
+          "_id": 1
+        },
+        "name": "_id_"
+      }
+    },
+    "counters": {
+      "name": "counters",
+      "type": "collection",
+      "options": {},
+      "info": {
+        "readOnly": false,
+        "uuid": {
+          "$binary": {
+            "base64": "NBM1M0YXRcirvilJR7Mrlw==",
+            "subType": "04"
+          }
+        }
+      },
+      "idIndex": {
+        "v": 2,
+        "key": {
+          "_id": 1
+        },
+        "name": "_id_"
+      }
+    },
+    "orders": {
+      "name": "orders",
+      "type": "collection",
+      "options": {
+        "validator": {
+          "$jsonSchema": {
+            "bsonType": "object",
+            "required": [
+              "order_no",
+              "sender",
+              "receiver",
+              "package",
+              "current_status",
+              "current_node",
+              "tracking",
+              "created_at",
+              "updated_at"
+            ],
+            "properties": {
+              "order_no": {
+                "bsonType": "string",
+                "pattern": "^ET[0-9]{14}$",
+                "description": "订单编号：ET + yyyyMMdd(8) + 6位序列，共14位数字（BR-03）"
+              },
+              "sender": {
+                "bsonType": "object",
+                "required": [
+                  "name",
+                  "phone",
+                  "address"
+                ],
+                "properties": {
+                  "name": {
+                    "bsonType": "string"
+                  },
+                  "phone": {
+                    "bsonType": "string"
+                  },
+                  "address": {
+                    "bsonType": "string"
+                  }
+                }
+              },
+              "receiver": {
+                "bsonType": "object",
+                "required": [
+                  "name",
+                  "phone",
+                  "address"
+                ],
+                "properties": {
+                  "name": {
+                    "bsonType": "string"
+                  },
+                  "phone": {
+                    "bsonType": "string"
+                  },
+                  "address": {
+                    "bsonType": "string"
+                  }
+                }
+              },
+              "package": {
+                "bsonType": "object",
+                "required": [
+                  "weight_kg",
+                  "quantity",
+                  "category"
+                ],
+                "properties": {
+                  "weight_kg": {
+                    "bsonType": [
+                      "double",
+                      "int",
+                      "long",
+                      "decimal"
+                    ],
+                    "minimum": 0
+                  },
+                  "quantity": {
+                    "bsonType": [
+                      "int",
+                      "long",
+                      "double"
+                    ],
+                    "minimum": 1
+                  },
+                  "category": {
+                    "bsonType": "string"
+                  },
+                  "remark": {
+                    "bsonType": "string"
+                  }
+                }
+              },
+              "current_status": {
+                "enum": [
+                  "CREATED",
+                  "PICKED_UP",
+                  "IN_TRANSIT",
+                  "OUT_FOR_DELIVERY",
+                  "DELIVERED"
+                ]
+              },
+              "current_node": {
+                "bsonType": "string"
+              },
+              "bag_no": {
+                "bsonType": [
+                  "string",
+                  "null"
+                ],
+                "pattern": "^BG[0-9]{12}$",
+                "description": "当前所在集包袋（BG + yyyyMMdd(8) + 4位序列）；null 表示不在袋（BR-06/08）"
+              },
+              "tracking": {
+                "bsonType": "array",
+                "items": {
+                  "bsonType": "object",
+                  "required": [
+                    "time",
+                    "node",
+                    "action",
+                    "status"
+                  ],
+                  "properties": {
+                    "time": {
+                      "bsonType": "date"
+                    },
+                    "node": {
+                      "bsonType": "string"
+                    },
+                    "action": {
+                      "bsonType": "string"
+                    },
+                    "status": {
+                      "enum": [
+                        "CREATED",
+                        "PICKED_UP",
+                        "IN_TRANSIT",
+                        "OUT_FOR_DELIVERY",
+                        "DELIVERED"
+                      ]
+                    }
+                  }
+                }
+              },
+              "created_at": {
+                "bsonType": "date"
+              },
+              "updated_at": {
+                "bsonType": "date"
+              }
+            }
+          }
+        },
+        "validationLevel": "moderate",
+        "validationAction": "error"
+      },
+      "info": {
+        "readOnly": false,
+        "uuid": {
+          "$binary": {
+            "base64": "S8/UE+2UQVaQo1DaEbNXpQ==",
+            "subType": "04"
+          }
+        }
+      },
+      "idIndex": {
+        "v": 2,
+        "key": {
+          "_id": 1
+        },
+        "name": "_id_"
+      }
+    }
+  },
+  "orderNos": [
+    "ET20261115000005",
+    "ET20261116000004",
+    "ET20261117000001",
+    "ET20261117000002",
+    "ET20261117000003",
+    "ET20261117000006",
+    "ET20261117000007",
+    "ET20261117000008"
+  ],
+  "bagNos": [
+    "BG202611160002",
+    "BG202611170001"
+  ],
+  "sampleOrders": [
+    {
+      "_id": {
+        "$oid": "6b1c09f575021852c9cb56c3"
+      },
+      "order_no": "ET20261115000005",
+      "bag_no": null,
+      "created_at": {
+        "$date": "2026-11-15T02:30:00Z"
+      },
+      "current_node": "杭州西湖营业点",
+      "current_status": "DELIVERED",
+      "package": {
+        "weight_kg": 3,
+        "quantity": 1,
+        "category": "食品",
+        "remark": "保质期见包装"
+      },
+      "receiver": {
+        "name": "沈五",
+        "phone": "13000000010",
+        "address": "浙江省杭州市西湖区文三路100号"
+      },
+      "sender": {
+        "name": "蒋四",
+        "phone": "13100000009",
+        "address": "江苏省南京市鼓楼区中山路1号"
+      },
+      "tracking": [
+        {
+          "time": {
+            "$date": "2026-11-15T03:00:00Z"
+          },
+          "node": "南京鼓楼营业点",
+          "action": "已揽收，快递员韩六取件",
+          "status": "PICKED_UP"
+        },
+        {
+          "time": {
+            "$date": "2026-11-15T14:00:00Z"
+          },
+          "node": "南京中转场",
+          "action": "快件离开南京中转场，发往杭州",
+          "status": "IN_TRANSIT"
+        },
+        {
+          "time": {
+            "$date": "2026-11-16T04:00:00Z"
+          },
+          "node": "杭州西湖营业点",
+          "action": "快件到达派送网点，安排派送",
+          "status": "OUT_FOR_DELIVERY"
+        },
+        {
+          "time": {
+            "$date": "2026-11-16T08:45:00Z"
+          },
+          "node": "杭州西湖营业点",
+          "action": "快件已签收，签收人：本人",
+          "status": "DELIVERED"
+        }
+      ],
+      "updated_at": {
+        "$date": "2026-11-16T08:45:00Z"
+      }
+    },
+    {
+      "_id": {
+        "$oid": "6b1c09f575021852c9cb56bf"
+      },
+      "order_no": "ET20261117000003",
+      "bag_no": null,
+      "created_at": {
+        "$date": "2026-11-17T05:30:00Z"
+      },
+      "current_node": "武汉中转场",
+      "current_status": "IN_TRANSIT",
+      "package": {
+        "weight_kg": 5.2,
+        "quantity": 1,
+        "category": "电子产品",
+        "remark": "含电池"
+      },
+      "receiver": {
+        "name": "周九",
+        "phone": "13400000006",
+        "address": "湖南省长沙市岳麓区麓山南路932号"
+      },
+      "sender": {
+        "name": "孙八",
+        "phone": "13500000005",
+        "address": "湖北省武汉市洪山区珞喻路129号"
+      },
+      "tracking": [
+        {
+          "time": {
+            "$date": "2026-11-17T06:00:00Z"
+          },
+          "node": "武汉洪山营业点",
+          "action": "已揽收，快递员吴十取件",
+          "status": "PICKED_UP"
+        },
+        {
+          "time": {
+            "$date": "2026-11-17T18:30:00Z"
+          },
+          "node": "武汉中转场",
+          "action": "快件到达武汉中转场，发往长沙",
+          "status": "IN_TRANSIT"
+        }
+      ],
+      "updated_at": {
+        "$date": "2026-11-17T18:30:00Z"
+      }
+    }
+  ],
+  "sampleBags": [
+    {
+      "_id": {
+        "$oid": "6b1c09f575021852c9cb56cd"
+      },
+      "bag_no": "BG202611160002",
+      "created_at": {
+        "$date": "2026-11-16T10:30:00Z"
+      },
+      "dest_node": "西安中转场",
+      "order_nos": [
+        "ET20261117000007",
+        "ET20261117000008"
+      ],
+      "scans": [
+        {
+          "time": {
+            "$date": "2026-11-16T11:00:00Z"
+          },
+          "node": "成都武侯分拨",
+          "action": "封袋，总牌标注西安中转场",
+          "type": "SEAL"
+        },
+        {
+          "time": {
+            "$date": "2026-11-16T11:30:00Z"
+          },
+          "node": "成都武侯分拨",
+          "action": "整袋发运，干线车辆川A-67890",
+          "type": "DEPART"
+        },
+        {
+          "time": {
+            "$date": "2026-11-17T00:00:00Z"
+          },
+          "node": "西安中转场",
+          "action": "集包袋破损，袋内小件散落分拨中心，待人工翻找",
+          "type": "EXCEPTION"
+        }
+      ],
+      "status": "BROKEN",
+      "updated_at": {
+        "$date": "2026-11-17T00:00:00Z"
+      }
+    },
+    {
+      "_id": {
+        "$oid": "6b1c09f575021852c9cb56cb"
+      },
+      "bag_no": "BG202611170001",
+      "created_at": {
+        "$date": "2026-11-17T12:30:00Z"
+      },
+      "dest_node": "武汉中转场",
+      "order_nos": [
+        "ET20261117000002",
+        "ET20261117000006"
+      ],
+      "scans": [
+        {
+          "time": {
+            "$date": "2026-11-17T13:00:00Z"
+          },
+          "node": "广州天河分拨",
+          "action": "封袋，总牌标注武汉中转场",
+          "type": "SEAL"
+        },
+        {
+          "time": {
+            "$date": "2026-11-17T13:30:00Z"
+          },
+          "node": "广州天河分拨",
+          "action": "整袋发运，干线车辆粤A-12345",
+          "type": "DEPART"
+        }
+      ],
+      "status": "IN_TRANSIT",
+      "updated_at": {
+        "$date": "2026-11-17T13:30:00Z"
+      }
+    }
+  ]
+}

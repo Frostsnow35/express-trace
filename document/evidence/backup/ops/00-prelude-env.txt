@@ -1,0 +1,47 @@
+time: 2026-12-17T21:36:32+08:00
+URI: mongodb://127.0.0.1:27017
+formal DB: express_trace | temp DB: express_trace_restore_check
+archive: data/backup/20261217/express_trace_20261217.archive.gz
+scope: steps 3-7 authorized by Frostsnow35 comment on PR #31; steps 9-11 require time-window report before execution
+
+## mongod port check
+27017 listening (checked by outer script)
+
+## database list
+Warning: Could not access file: EPERM: operation not permitted, mkdir 'C:\Users\11148\AppData\Roaming\mongodb'
+["admin","config","express_trace","express_trace_explain","express_trace_ui_test","express_trace_ui_test_zero","local"]
+
+## tool versions
+## mongod
+db version v7.0.50
+Build Info: {
+    "version": "7.0.50",
+    "gitVersion": "1d048c2294aeba3b4fb21b8d1de1ed1735750a77",
+    "modules": [],
+    "allocator": "tcmalloc",
+    "environment": {
+        "distmod": "windows",
+        "distarch": "x86_64",
+        "target_arch": "x86_64"
+    }
+}
+
+## mongodump
+mongodump version: 100.20.1
+git version: 99fd6bc7140e31e0287a9b4ef7e03194d834c7f0
+Go version: go1.27.3
+   os: windows
+   arch: amd64
+   compiler: gc
+
+## mongorestore
+mongorestore version: 100.20.1
+git version: 99fd6bc7140e31e0287a9b4ef7e03194d834c7f0
+Go version: go1.27.3
+   os: windows
+   arch: amd64
+   compiler: gc
+
+## mongosh
+2.14.2
+
