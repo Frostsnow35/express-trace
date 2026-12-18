@@ -87,7 +87,7 @@ nosql团队课设/
 ├── code/
 │   ├── backend/           # Node.js + Express + Mongoose
 │   └── frontend/          # Vue 3 + Vite
-├── document/              # 技术文档（01-04 + AGENTS.md 副本）
+├── document/              # 技术文档（01-07、evidence + AGENTS.md 副本）
 ├── README.md              # 面向开发者的门面
 └── AGENTS.md              # 本文件
 ```
@@ -101,7 +101,7 @@ nosql团队课设/
 ## 6. 版本与命名约定
 
 - 订单编号、状态枚举值**唯一事实来源**是 `document/02-数据模型设计.md`，任何人不得擅自增改枚举（须先提 issue 讨论）；
-- MongoDB 数据库名 `express_trace`，集合名 `orders`，全局统一。
+- MongoDB 数据库名 `express_trace`，集合名 `orders`、`bags`、`counters`，全局统一。
 
 ## 7. AI 辅助开发声明（学术诚信）
 
