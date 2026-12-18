@@ -1,0 +1,260 @@
+{
+  "at": "2026-12-15T01:50:57.791Z",
+  "db": "express_trace_ui_test",
+  "orders": 9,
+  "bags": 5,
+  "results": [
+    {
+      "id": "T1-2",
+      "status": "pass",
+      "detail": "合法表单提交 → 跳转详情页 /orders/ET20261215000001（页面无独立成功提示 toast，以跳转为成功反馈）",
+      "screenshot": "t01-2-created.png"
+    },
+    {
+      "id": "T1-3",
+      "status": "pass",
+      "detail": "提交后跳转订单详情：/orders/ET20261215000001",
+      "screenshot": "t01-2-created.png"
+    },
+    {
+      "id": "T1-4",
+      "status": "pass",
+      "detail": "订单号 ET20261215000001 符合 ET+yyyyMMdd+6位",
+      "screenshot": "t01-2-created.png"
+    },
+    {
+      "id": "T1-5",
+      "status": "pass",
+      "detail": "详情页状态徽标=已创建",
+      "screenshot": "t01-2-created.png"
+    },
+    {
+      "id": "T4-b-1",
+      "status": "pass",
+      "detail": "陈旧页面仍可选 PICKED_UP 并提交（初始徽标=已创建，推进接口 HTTP 200）",
+      "screenshot": "t04b-before-submit.png"
+    },
+    {
+      "id": "T4-b-2",
+      "status": "pass",
+      "detail": "提交后出现红字：⚠ 状态流转非法：PICKED_UP → PICKED_UP",
+      "screenshot": "t04b-error.png"
+    },
+    {
+      "id": "T4-b-3",
+      "status": "pass",
+      "detail": "红字文案与后端 message 一致（状态流转非法：PICKED_UP → PICKED_UP）",
+      "screenshot": "t04b-error.png"
+    },
+    {
+      "id": "T3-1",
+      "status": "pass",
+      "detail": "时间线条目 1 → 2026/12/15 10:00 已揽收 测试网点A 测试推进,2026/12/15 10:30 中转运输 测试中转场 测试到达中转场",
+      "screenshot": "t03-appended.png"
+    },
+    {
+      "id": "T3-2",
+      "status": "pass",
+      "detail": "状态徽标=中转运输",
+      "screenshot": "t03-appended.png"
+    },
+    {
+      "id": "T3-3",
+      "status": "pass",
+      "detail": "当前网点更新为 测试中转场",
+      "screenshot": "t03-appended.png"
+    },
+    {
+      "id": "T3-4",
+      "status": "pass",
+      "detail": "成功提示：轨迹已追加，时间线已更新",
+      "screenshot": "t03-appended.png"
+    },
+    {
+      "id": "T3-5",
+      "status": "pass",
+      "detail": "新轨迹内容正确：2026/12/15 10:30 中转运输 测试中转场 测试到达中转场",
+      "screenshot": "t03-appended.png"
+    },
+    {
+      "id": "T5-1",
+      "status": "pass",
+      "detail": "时间控件 min=2026-12-15T10:30，提示文案存在=true",
+      "screenshot": "t05-time-early.png"
+    },
+    {
+      "id": "T5-2",
+      "status": "pass",
+      "detail": "提交早于最后轨迹的时间 → 红字：⚠ 轨迹时间早于最后一条",
+      "screenshot": "t05-time-early.png"
+    },
+    {
+      "id": "T5-3",
+      "status": "pass",
+      "detail": "失败后时间线条目仍为 2（未变化）",
+      "screenshot": "t05-time-early.png"
+    },
+    {
+      "id": "T11-1",
+      "status": "pass",
+      "detail": "建袋成功：BG202612150001，状态=装件中",
+      "screenshot": "t11-bag-created.png"
+    },
+    {
+      "id": "T11-2",
+      "status": "pass",
+      "detail": "装 3 件后件数显示=3（ET20261117000001, ET20261117000003, ET20261116000004）",
+      "screenshot": "t11-bag-3items.png"
+    },
+    {
+      "id": "T11-3",
+      "status": "pass",
+      "detail": "件详情页袋号显示：· 袋 BG202612150001",
+      "screenshot": "t11-item-bagtag.png"
+    },
+    {
+      "id": "T11-4",
+      "status": "pass",
+      "detail": "封袋后状态徽标=已封袋",
+      "screenshot": "t11-sealed.png"
+    },
+    {
+      "id": "T11-5",
+      "status": "pass",
+      "detail": "封袋后装件输入框禁用",
+      "screenshot": "t11-sealed.png"
+    },
+    {
+      "id": "T12-0",
+      "status": "pass",
+      "detail": "初始（干线在途）合法扫描类型=ARRIVE",
+      "screenshot": null
+    },
+    {
+      "id": "T12-1",
+      "status": "pass",
+      "detail": "扫描提交成功，状态=已到港",
+      "screenshot": "t12-arrive-scan.png"
+    },
+    {
+      "id": "T12-2",
+      "status": "pass",
+      "detail": "提示文案：扫描成功，已同步 2 件轨迹",
+      "screenshot": "t12-arrive-scan.png"
+    },
+    {
+      "id": "T12-4",
+      "status": "pass",
+      "detail": "袋扫描时间线条目=3（原 2 → 3）",
+      "screenshot": "t12-arrive-scan.png"
+    },
+    {
+      "id": "T12-3",
+      "status": "pass",
+      "detail": "件详情页出现带前缀轨迹；条目数=2",
+      "screenshot": "t12-item-track.png"
+    },
+    {
+      "id": "T12-3b",
+      "status": "pass",
+      "detail": "袋扫后件状态徽标保持=已揽收",
+      "screenshot": "t12-item-track.png"
+    },
+    {
+      "id": "T17-1",
+      "status": "pass",
+      "detail": "重复提交无报错，提示：扫描成功，已同步 0 件轨迹",
+      "screenshot": "t17-idempotent.png"
+    },
+    {
+      "id": "T17-2",
+      "status": "pass",
+      "detail": "件轨迹条数保持=2",
+      "screenshot": "t17-idempotent.png"
+    },
+    {
+      "id": "T17-3",
+      "status": "pass",
+      "detail": "袋 scans 条数保持=3",
+      "screenshot": "t17-idempotent.png"
+    },
+    {
+      "id": "T15-1",
+      "status": "pass",
+      "detail": "拆袋后状态徽标=已拆袋",
+      "screenshot": "t15-opened.png"
+    },
+    {
+      "id": "T15-2",
+      "status": "pass",
+      "detail": "件清单保留且显示已解籍（2 项）",
+      "screenshot": "t15-opened.png"
+    },
+    {
+      "id": "T15-3",
+      "status": "pass",
+      "detail": "件详情页袋号已消失",
+      "screenshot": "t15-item-after.png"
+    },
+    {
+      "id": "T15-4",
+      "status": "pass",
+      "detail": "件轨迹条目=3（2 → 3）",
+      "screenshot": "t15-item-after.png"
+    },
+    {
+      "id": "T13-1",
+      "status": "pass",
+      "detail": "BROKEN 袋页面：无合法动作，扫描下拉不存在（文本提示=true）",
+      "screenshot": "t13-broken-no-action.png"
+    },
+    {
+      "id": "T13-2",
+      "status": "pass",
+      "detail": "陈旧页面装件被拒，红字：袋状态流转非法（API 封袋 HTTP 200）",
+      "screenshot": "t13-40902.png"
+    },
+    {
+      "id": "T13-3",
+      "status": "pass",
+      "detail": "拒绝后件清单未变（页面 0 项、接口 0 项）",
+      "screenshot": "t13-40902.png"
+    },
+    {
+      "id": "T13/T14",
+      "status": "blocked",
+      "detail": "Error: waitFor timeout: document.querySelector(\".error-text\")",
+      "screenshot": null
+    },
+    {
+      "id": "T16-1",
+      "status": "pass",
+      "detail": "受影响件数显示：受影响件数：2",
+      "screenshot": "t16-impact.png"
+    },
+    {
+      "id": "T16-2",
+      "status": "pass",
+      "detail": "状态分布：已揽收 2",
+      "screenshot": "t16-impact.png"
+    },
+    {
+      "id": "T16-3",
+      "status": "pass",
+      "detail": "清单 2 行，含 5 列字段",
+      "screenshot": "t16-impact.png"
+    },
+    {
+      "id": "T16-4",
+      "status": "pass",
+      "detail": "受影响清单与袋内件（0007/0008）一致",
+      "screenshot": "t16-impact.png"
+    },
+    {
+      "id": "T2-backend-40001",
+      "status": "pass",
+      "detail": "缺 receiver.phone → HTTP 400 code=40001 message=\"receiver.phone 必填\"；订单数 9→9（未落库）",
+      "screenshot": null
+    }
+  ]
+}

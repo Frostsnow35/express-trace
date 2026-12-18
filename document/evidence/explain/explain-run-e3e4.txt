@@ -1,0 +1,3 @@
+[e3] stages=["FETCH","IXSCAN"] index=["idx_order_bag"] nReturned=1 keys=1 docs=1 ms=0 correct=true
+[e4] stages=["FETCH","IXSCAN"] index=["idx_bag_no"] nReturned=1 keys=1 docs=1 ms=4 correct=true
+[e4-control] stages=["COLLSCAN"] index=[] nReturned=67 keys=0 docs=200 ms=0 correct=true

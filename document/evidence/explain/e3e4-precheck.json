@@ -1,0 +1,74 @@
+{
+  "db": "express_trace_explain",
+  "ordersTotal": 5000,
+  "bagsTotal": 200,
+  "ordersWithBagNo": 200,
+  "distinctOrderBagNos": 200,
+  "distinctBagBagNos": 200,
+  "ordersWhoseBagMissing": 0,
+  "bidirectionalMismatch": 0,
+  "mismatchSamples": [],
+  "ordersIndexes": [
+    {
+      "name": "_id_",
+      "key": {
+        "_id": 1
+      },
+      "unique": false
+    },
+    {
+      "name": "idx_order_no",
+      "key": {
+        "order_no": 1
+      },
+      "unique": true
+    },
+    {
+      "name": "idx_status_created",
+      "key": {
+        "current_status": 1,
+        "created_at": -1,
+        "_id": -1
+      },
+      "unique": false
+    },
+    {
+      "name": "idx_node",
+      "key": {
+        "current_node": 1
+      },
+      "unique": false
+    },
+    {
+      "name": "idx_created",
+      "key": {
+        "created_at": -1,
+        "_id": -1
+      },
+      "unique": false
+    },
+    {
+      "name": "idx_order_bag",
+      "key": {
+        "bag_no": 1
+      },
+      "unique": false
+    }
+  ],
+  "bagsIndexes": [
+    {
+      "name": "_id_",
+      "key": {
+        "_id": 1
+      },
+      "unique": false
+    },
+    {
+      "name": "idx_bag_no",
+      "key": {
+        "bag_no": 1
+      },
+      "unique": true
+    }
+  ]
+}

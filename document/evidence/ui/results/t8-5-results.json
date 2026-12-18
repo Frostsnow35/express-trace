@@ -1,0 +1,11 @@
+{
+  "at": "2026-12-15T01:51:53.080Z",
+  "results": [
+    {
+      "id": "T8-5",
+      "status": "pass",
+      "detail": "空库（0 单）下：.stat 卡片数=6，5 状态 count 均为 0，total=0，页面显示 0：true",
+      "screenshot": "t08-5-zero.png"
+    }
+  ]
+}
